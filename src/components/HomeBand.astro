@@ -1,11 +1,14 @@
 ---
-// Words from Yancy's own statement, run as a band in the YANCEYANCEREVOLUTION purple and yellow-green.
-const words = ['Intentional', 'Expressive', 'Unmistakably themselves'];
+import { profile } from '../data/profile';
+
+// Yancy's seven skills, run as a band in the YANCEYANCEREVOLUTION purple and yellow-green. The hero already
+// carries the statement, so the band adds something new rather than repeating it.
+const words = profile.skills;
 ---
 
 <div class="band" data-band>
   <div class="track type-poster" aria-hidden="true">
-    {[0, 1, 2, 3].map(() => words.map((word) => <span>{word}</span>))}
+    {[0, 1].map(() => words.map((word) => <span>{word}</span>))}
   </div>
   <button class="pause" type="button" aria-pressed="false" aria-label="Pause moving text">
     <svg class="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" /><rect x="8.5" y="1" width="3.5" height="12" /></svg>

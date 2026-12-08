@@ -53,6 +53,9 @@ Yancy chose this direction from three homepage concepts. The approved references
 - **The email address** breaks only at the @ on narrow screens, never mid-word. "Remote-friendly" stays on one line.
 - **Case openers** size themselves from the frame's own width. A desktop scrollbar no longer leaves thin strips of the case color above and below artwork that should fill the frame.
 - **Project pages** no longer scroll sideways by 8 px at desktop widths.
+- **Homepage case rows on desktop** show a still of each case's key artwork above the year and discipline, so the work is visible before any hover. Each still keeps its own proportions. The larger hover preview stays.
+- **The purple band** now runs Yancy's seven skills instead of repeating the hero statement.
+- **Labels:** the year and detail sit side by side with a space between them, with no middle dot, on case studies and project pages. The Work index no longer adds "Case study" after the year inside the Case Studies section. Project names such as "500D — Selected Social Design" keep their original wording.
 
 , approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
 - **Spacing:** every value sits on the 4 px scale.

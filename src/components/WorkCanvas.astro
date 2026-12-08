@@ -1,0 +1,278 @@
+---
+import { allArtwork, type PortfolioImage } from '../data/all-artwork';
+
+// Every image in the portfolio on one plane the visitor can drag around. Neighbours come from different
+// projects (taken in turn from each), and the columns are staggered so the plane reads as a wall, not a grid.
+const images = await allArtwork();
+const byProject = new Map<string, PortfolioImage[]>();
+for (const image of images) byProject.set(image.href, [...(byProject.get(image.href) ?? []), image]);
+const queues = [...byProject.values()];
+const order: PortfolioImage[] = [];
+while (queues.some((queue) => queue.length)) for (const queue of queues) { const next = queue.shift(); if (next) order.push(next); }
+
+const columns = 9;
+const tile = 260;
+const gap = 40;
+const offsets = [0, 150, 60, 210, 20, 170, 90, 230, 40];
+const heights = offsets.map((offset) => offset + gap);
+const tiles = order.map((image) => {
+  const column = heights.indexOf(Math.min(...heights));
+  const height = Math.round((tile * image.height) / image.width);
+  const placed = { ...image, x: gap + column * (tile + gap), y: heights[column], height };
+  heights[column] += height + gap;
+  return placed;
+});
+const planeWidth = gap + columns * (tile + gap);
+const planeHeight = Math.max(...heights) + gap;
+---
+
+<button class="canvas-open type-label" type="button" data-canvas-open>See all {tiles.length} images</button>
+
+<dialog class="canvas" aria-label={`All ${tiles.length} images from the portfolio`} data-canvas data-lenis-prevent>
+  <div class="canvas-bar">
+    <p class="type-label">Drag to look around. Select an image to open its project.</p>
+    <button class="canvas-close type-label" type="button" data-canvas-close>Close</button>
+  </div>
+  <div class="viewport" data-viewport>
+    <div class="plane" data-plane style={{ inlineSize: `${planeWidth}px`, blockSize: `${planeHeight}px` }}>
+      {tiles.map(({ src, width, height, alt, href, title, x, y, height: tileHeight }) => (
+        <a class="tile" href={href} aria-label={`${title}. ${alt}`} draggable="false"
+          style={{ left: `${x}px`, top: `${y}px`, inlineSize: `${tile}px` }}>
+          <img src={src} width={width} height={height} alt="" loading="lazy" decoding="async" draggable="false"
+            style={{ blockSize: `${tileHeight}px` }} />
+          <span class="tile-title type-label" aria-hidden="true">{title}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .canvas-open {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding: 0 1.125rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: var(--color-link);
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out-strong), color 160ms var(--ease-out-strong), scale 160ms var(--ease-out-strong);
+  }
+  .canvas-open:hover { background: var(--color-link); color: var(--color-paper); }
+  .canvas-open:active { scale: 0.97; }
+
+  .canvas {
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--color-paper) var(--grain);
+    color: var(--color-ink);
+  }
+  .canvas::backdrop { background: var(--color-paper); }
+
+  .canvas-bar {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem var(--page-margin);
+    background: color-mix(in oklab, var(--color-paper) 86%, transparent);
+    pointer-events: none;
+  }
+  .canvas-bar p { color: var(--color-secondary); }
+  .canvas-close {
+    margin-inline-start: auto;
+    min-block-size: var(--target-size);
+    padding: 0 1.125rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .viewport.is-dragging { cursor: grabbing; }
+  .viewport.is-dragging .tile { pointer-events: none; }
+
+  .plane { position: absolute; inset-block-start: 0; inset-inline-start: 0; will-change: transform; }
+
+  .tile {
+    position: absolute;
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .tile img {
+    display: block;
+    inline-size: 100%;
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.5);
+    transition: scale 220ms var(--ease-out-strong);
+  }
+  .tile-title {
+    display: block;
+    margin-block-start: 0.5rem;
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out-strong);
+  }
+  .tile:is(:hover, :focus-visible) img { scale: 1.03; }
+  .tile:is(:hover, :focus-visible) .tile-title { opacity: 1; }
+  .tile:focus-visible { outline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile img, .tile-title { transition: none; }
+    .tile:is(:hover, :focus-visible) img { scale: 1; }
+  }
+
+  @media (max-width: 40em) { .canvas-bar p { display: none; } }
+</style>
+
+<script>
+  import { gsap, smoothScroller } from '../scripts/smooth';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-canvas]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-canvas-open]');
+  if (dialog && opener) {
+    const viewport = dialog.querySelector<HTMLElement>('[data-viewport]')!;
+    const plane = dialog.querySelector<HTMLElement>('[data-plane]')!;
+    const tiles = [...plane.querySelectorAll<HTMLAnchorElement>('.tile')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let x = 0, y = 0, vx = 0, vy = 0, glide = 0;
+    let tween: gsap.core.Tween | undefined;
+
+    const bounds = () => {
+      const margin = 80;
+      const top = dialog.querySelector<HTMLElement>('.canvas-bar')!.offsetHeight;
+      return {
+        minX: Math.min(margin, innerWidth - plane.offsetWidth - margin), maxX: margin,
+        minY: Math.min(top + margin, innerHeight - plane.offsetHeight - margin), maxY: top + margin,
+      };
+    };
+    const clamp = () => {
+      const b = bounds();
+      x = Math.min(b.maxX, Math.max(b.minX, x));
+      y = Math.min(b.maxY, Math.max(b.minY, y));
+    };
+    const place = () => { plane.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+    const moveTo = (nextX: number, nextY: number, animate = true) => {
+      cancelAnimationFrame(glide);
+      tween?.kill();
+      const target = { x: nextX, y: nextY };
+      const from = { x, y };
+      x = nextX; y = nextY; clamp();
+      target.x = x; target.y = y;
+      if (!animate || reduced.matches) { place(); return; }
+      x = from.x; y = from.y;
+      tween = gsap.to(from, { x: target.x, y: target.y, duration: 0.6, ease: 'power3.out', onUpdate: () => { x = from.x; y = from.y; place(); } });
+    };
+
+    opener.addEventListener('click', () => {
+      dialog.showModal();
+      smoothScroller()?.stop();
+      // Start in the middle of the wall.
+      x = (innerWidth - plane.offsetWidth) / 2;
+      y = (innerHeight - plane.offsetHeight) / 2;
+      clamp(); place();
+      if (!reduced.matches) {
+        // One entrance: the tiles in view settle outward from the centre.
+        const cx = innerWidth / 2, cy = innerHeight / 2;
+        const visible = tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
+        visible.forEach((t) => {
+          const r = t.getBoundingClientRect();
+          const distance = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+          t.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }],
+            { duration: 520, delay: Math.min(420, distance * 0.45), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+        });
+      }
+    });
+    dialog.addEventListener('close', () => smoothScroller()?.start());
+    dialog.querySelector('[data-canvas-close]')!.addEventListener('click', () => dialog.close());
+
+    // Dragging. Capture starts only once the pointer has really moved, so a plain click still opens the project.
+    let pointer: number | null = null, startX = 0, startY = 0, lastX = 0, lastY = 0, lastT = 0, moved = false;
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      cancelAnimationFrame(glide);
+      tween?.kill();
+      pointer = event.pointerId; moved = false;
+      startX = lastX = event.clientX; startY = lastY = event.clientY; lastT = event.timeStamp; vx = vy = 0;
+    });
+    viewport.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointer) return;
+      if (!moved && Math.hypot(event.clientX - startX, event.clientY - startY) > 6) {
+        moved = true;
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add('is-dragging');
+      }
+      if (!moved) return;
+      const dt = Math.max(1, event.timeStamp - lastT);
+      vx = ((event.clientX - lastX) / dt) * 16; vy = ((event.clientY - lastY) / dt) * 16;
+      x += event.clientX - lastX; y += event.clientY - lastY;
+      lastX = event.clientX; lastY = event.clientY; lastT = event.timeStamp;
+      clamp(); place();
+    });
+    const release = (event: PointerEvent) => {
+      if (event.pointerId !== pointer) return;
+      pointer = null;
+      viewport.classList.remove('is-dragging');
+      if (!moved || reduced.matches) return;
+      const step = () => {
+        x += vx; y += vy; vx *= 0.92; vy *= 0.92;
+        clamp(); place();
+        if (Math.hypot(vx, vy) > 0.3) glide = requestAnimationFrame(step);
+      };
+      glide = requestAnimationFrame(step);
+    };
+    viewport.addEventListener('pointerup', release);
+    viewport.addEventListener('pointercancel', release);
+    // A drag that ends over a tile must not open it.
+    viewport.addEventListener('click', (event) => { if (moved) { event.preventDefault(); moved = false; } }, { capture: true });
+
+    // Wheel and trackpad pan the wall; arrow keys too. Focus brings a tile into view.
+    viewport.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      cancelAnimationFrame(glide);
+      tween?.kill();
+      x -= event.shiftKey ? event.deltaY : event.deltaX;
+      y -= event.shiftKey ? 0 : event.deltaY;
+      clamp(); place();
+    }, { passive: false });
+    dialog.addEventListener('keydown', (event) => {
+      const step = 160;
+      const moves: Record<string, [number, number]> = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      const move = moves[event.key];
+      if (!move) return;
+      event.preventDefault();
+      moveTo(x + move[0], y + move[1]);
+    });
+    plane.addEventListener('focusin', (event) => {
+      const tile = (event.target as HTMLElement).closest<HTMLElement>('.tile');
+      if (!tile) return;
+      const r = tile.getBoundingClientRect();
+      const top = dialog.querySelector<HTMLElement>('.canvas-bar')!.offsetHeight;
+      if (r.left >= 0 && r.right <= innerWidth && r.top >= top && r.bottom <= innerHeight) return;
+      // The browser may have scrolled the viewport to reach the tile; undo that and move the plane instead.
+      viewport.scrollTo(0, 0);
+      moveTo(innerWidth / 2 - tile.offsetLeft - tile.offsetWidth / 2, innerHeight / 2 - tile.offsetTop - tile.offsetHeight / 2);
+    });
+    addEventListener('resize', () => { if (dialog.open) { clamp(); place(); } });
+  }
+</script>

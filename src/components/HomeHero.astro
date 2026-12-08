@@ -1,37 +1,13 @@
 ---
-import { getImage } from 'astro:assets';
 import initials from '../assets/lmt-initials.png';
 import signatureMark from '../assets/lmt-signature.png';
-import { advenientArt } from '../data/advenient';
-import { kotaArt } from '../data/kota';
+import { allArtwork } from '../data/all-artwork';
 import { profile } from '../data/profile';
-import artwork from '../data/project-artwork.json';
-import type { GalleryArtwork } from '../data/projects';
-import { wunderbarArt, wunderbarStudies } from '../data/wunderbar';
-import { dreamPosters, kit, mixCovers, y2rCover } from '../data/yanceyancerevolution';
 
 const [givenName, ...familyName] = profile.name.split(' ');
 
 // Every image in the portfolio, at a small rendition, for the cursor trail.
-// Gallery artwork already has responsive files: take the smallest candidate at least 420 px wide.
-function small(art: GalleryArtwork) {
-  const candidates = art.srcset.split(',').map((entry) => {
-    const [url, width] = entry.trim().split(/\s+/);
-    return { url, width: parseInt(width, 10) || art.width };
-  }).sort((a, b) => a.width - b.width);
-  return (candidates.find(({ width }) => width >= 420) ?? candidates.at(-1))?.url ?? art.src;
-}
-const plates: GalleryArtwork[] = [
-  ...Object.values(artwork).flatMap((project) => project.groups.flatMap((group) => group.items as GalleryArtwork[])),
-  y2rCover, ...Object.values(kit), ...mixCovers, ...dreamPosters,
-];
-// Case-study artwork lives in src/assets, so a 480 px WebP of each is rendered at build time.
-const caseImages: ImageMetadata[] = [
-  ...Object.values(advenientArt), ...Object.values(kotaArt), ...Object.values(wunderbarArt), ...wunderbarStudies,
-].map(({ image }) => image);
-const caseSources = await Promise.all(caseImages.map(async (image) =>
-  (await getImage({ src: image, width: Math.min(480, image.width), format: 'webp' })).src));
-const trail = [...new Set([...plates.map(small), ...caseSources])];
+const trail = (await allArtwork()).map(({ src }) => src);
 ---
 
 <!-- The mark holds still while the two words of the name part on scroll. Moving across the hero leaves a trail

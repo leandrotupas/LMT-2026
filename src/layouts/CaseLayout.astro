@@ -1,5 +1,5 @@
 ---
-import type { CaseStudy } from '../data/flagships';
+import { flagships, type CaseStudy } from '../data/flagships';
 import { workEntries } from '../data/work';
 import { profile } from '../data/profile';
 import ProjectName from '../components/ProjectName.astro';
@@ -16,12 +16,13 @@ const { project, subject = 'Brand identity' } = Astro.props;
 const entry = workEntries.find(({ slug }) => slug === project.slug);
 if (!entry) throw new Error(`Missing Work index entry for ${project.slug}`);
 const { title, titleParts, year, category, next } = entry;
+const washColor = flagships.find(({ slug }) => slug === project.slug)?.identityColor;
 ---
 
 <BaseLayout title={`${title} · ${subject} · ${profile.name}`} description={project.introduction}
   share={{ slug: entry.slug, alt: `${title}. ${entry.alt}` }} artworkViewer bleed>
   <slot name="opener" />
-  <div class="case-sheet">
+  <div class="case-sheet" style={washColor ? { '--wash-color': washColor } : undefined}>
   <article class="case-page container" aria-labelledby="case-heading" data-project={project.slug}>
     <nav class="breadcrumb type-label" aria-label="Breadcrumb">
       <a href="/work/" tabindex="0">Work</a><span aria-hidden="true">/</span><a href={category.href} tabindex="0">{category.title}</a>
@@ -30,7 +31,7 @@ const { title, titleParts, year, category, next } = entry;
     <header class="case-header layout-grid">
       <div class="heading-block">
         <h1 id="case-heading" class="type-poster"><span data-case-title><ProjectName {title} {titleParts} /></span></h1>
-        <p class="case-meta"><time datetime={String(year)}>{year}</time><span aria-hidden="true"> · </span>{project.role}</p>
+        <p class="case-meta"><time datetime={String(year)}>{year}</time><span class="visually-hidden">, </span><span>{project.role}</span></p>
       </div>
       <p class="introduction type-lead">{project.introduction}</p>
     </header>
@@ -68,5 +69,21 @@ const { title, titleParts, year, category, next } = entry;
     gsap.from(image, { scale: 1.04, duration: 1.4, ease: easeOut });
     gsap.from('#case-heading', { yPercent: 30, opacity: 0, duration: 1.1, ease: easeOut, delay: 0.15 });
     gsap.to(image, { scale: 0.94, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top top', scrub: true } });
+  }
+
+  // Each case is its own room: as the page rises over the opener, the night takes on a little of the case's color.
+  if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo(sheet, { '--wash': 0 }, { '--wash': 1, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top 70%', end: 'top top', scrub: true } });
+
+    // Depth: on wide screens, larger artwork drifts against the text at two gentle speeds as the page scrolls.
+    // Small marks and the header stay put; nothing is cropped, faded or scaled.
+    if (matchMedia('(min-width: 64em)').matches) {
+      sheet.querySelectorAll<HTMLElement>('.case-page figure').forEach((figure, index) => {
+        if (figure.closest('.case-header') || figure.offsetWidth < 280) return;
+        const reach = index % 2 ? 18 : 36;
+        // The drift moves the figure's contents, so it composes with the one-time reveal on the figure itself.
+        gsap.fromTo([...figure.children], { y: reach }, { y: -reach, ease: 'none', scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    }
   }
 </script>

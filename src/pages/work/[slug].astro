@@ -30,7 +30,7 @@ const sizes: Record<string, string> = {
     <div class="opening layout-grid">
       <header class="heading">
         <h1 id="project-heading" class="type-poster"><span data-case-title><ProjectName title={project.title} titleParts={project.titleParts} /></span></h1>
-        <p class="metadata"><span>{project.year}</span><span aria-hidden="true"> · </span>{project.role}</p>
+        <p class="metadata"><span>{project.year}</span><span class="visually-hidden">, </span><span>{project.role}</span></p>
       </header>
       <div class="cover">
         <ProjectPlate art={cover} sizes="(min-width: 90em) 756px, (min-width: 64em) 52vw, calc(100vw - 2rem)" lead />
@@ -71,7 +71,8 @@ const sizes: Record<string, string> = {
     font-size: var(--size-label);
     line-height: 1.4;
   }
-  .metadata span:first-child { font-variant-numeric: tabular-nums; }
+  .metadata { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .metadata span:first-child { font-variant-numeric: tabular-nums; color: var(--color-ink); font-weight: 600; }
   .summary { max-inline-size: 46ch; }
   .credit { margin-block-start: 1rem; color: var(--color-secondary); }
   .plates { display: grid; align-items: start; gap: clamp(2rem, 4.5vw, 4rem) var(--grid-gap); margin-block-start: var(--space-related); }

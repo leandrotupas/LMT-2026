@@ -1,4 +1,5 @@
 ---
+import initials from '../assets/lmt-initials.png';
 import { flagships } from '../data/flagships';
 import ProjectName from './ProjectName.astro';
 
@@ -13,12 +14,20 @@ const { category, next, nextLabel = 'Next project' } = Astro.props;
 const flagship = flagships.find(({ href }) => href === next.href);
 const panel = flagship?.identityColor ?? 'var(--color-accent)';
 const panelInk = flagship?.identityInk ?? '#fff';
+
 ---
 
 <nav class="case-footer" aria-label="Explore other work">
   <a class="next is-panel" href={next.href} tabindex="0" data-case-link style={{ '--panel': panel, '--panel-ink': panelInk }}>
     <span class="type-label">{nextLabel}</span>
-    <span data-case-title><ProjectName title={next.title} titleParts={next.titleParts} /></span>
+    <span class="panel-mark" aria-hidden="true" style={{ '--mark': `url(${initials.src})` }}></span>
+    <span data-case-title data-stretch data-stretch-avoid=".panel-mark"><ProjectName title={next.title} titleParts={next.titleParts} /></span>
   </a>
   <a class="back type-label" href={category.href} tabindex="0">Back to {category.title}</a>
 </nav>
+
+<script>
+  import { fitStretch } from '../scripts/stretch';
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) fitStretch(document.querySelector('.case-footer') ?? document);
+</script>

@@ -15,12 +15,11 @@ import ProjectName from './ProjectName.astro';
       return (
         <li>
           <a class="row" href={project.href} data-case-link data-share-cover={project.sharesCover || undefined}
-            data-preview={`${asset}-${project.largestRendition}.webp`} data-preview-caption={project.applicationCaption}
             style={{ '--flood': project.identityColor, '--flood-ink': project.identityInk }}>
             <img class="thumb" src={`${asset}-480.webp`} srcset={`${asset}-240.webp 240w, ${asset}-480.webp 480w, ${asset}-${project.largestRendition}.webp ${project.largestRendition}w`}
-              sizes="calc(100vw - 2 * var(--page-margin))" width={project.width} height={project.height}
+              sizes="(max-width: 51.25em) calc(100vw - 2.5rem), (min-width: 90em) 192px, 13vw" width={project.width} height={project.height}
               alt={project.applicationAlt} loading="lazy" decoding="async" />
-            <h3 class="type-poster"><span data-case-title><ProjectName title={project.title} titleParts={'titleParts' in project ? [...project.titleParts] : undefined} /></span></h3>
+            <h3 class="type-poster" data-stretch style={{ '--art': `url(${asset}-480.webp)` }}><span data-case-title><ProjectName title={project.title} titleParts={'titleParts' in project ? [...project.titleParts] : undefined} /></span></h3>
             <span class="meta type-label"><span class="year">{project.year}</span>{project.discipline}<span class="visually-hidden">, {projectFormats[project.format].label}</span></span>
           </a>
         </li>
@@ -55,11 +54,13 @@ import ProjectName from './ProjectName.astro';
 
   .rows { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-divider); }
 
+  /* Each row shows a still of its key artwork beside the name, so the work is visible before any hover. */
   .row {
     position: relative;
     isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
     align-items: end;
     gap: 0.5rem 2rem;
     padding-block: clamp(1.25rem, 2.4vw, 2rem);
@@ -80,10 +81,22 @@ import ProjectName from './ProjectName.astro';
   }
 
   .row h3 {
+    grid-row: 1 / span 2;
+    align-self: end;
     font-size: clamp(3.5rem, 9.2vw, 10.5rem);
+    /* Inked in on scroll (see the script), widened on hover as far as the line allows. */
+    font-weight: var(--wght, 800);
+    font-stretch: 75%;
     overflow-wrap: anywhere;
     transform-origin: left center;
-    transition: transform 200ms var(--ease-out-strong), scale 160ms var(--ease-out-strong);
+    transition: transform 200ms var(--ease-out-strong), scale 160ms var(--ease-out-strong), font-stretch 260ms var(--ease-out-strong);
+  }
+
+  /* On hover the letters become windows onto the case's own artwork, over its color. */
+  .row h3 [data-case-title] {
+    background: var(--art) center / cover no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .meta {
@@ -91,39 +104,71 @@ import ProjectName from './ProjectName.astro';
     justify-items: end;
     gap: 0.125rem;
     padding-block-end: 0.6em;
+    grid-column: 2;
     color: var(--color-secondary);
   }
 
   .year { color: var(--color-ink); font-weight: 600; }
-  .thumb { display: none; }
+  .thumb {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: end;
+    inline-size: clamp(8rem, 11vw, 12rem);
+    block-size: auto;
+  }
 
   .row:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
   .row:is(:hover, :focus-visible)::before { clip-path: inset(0); transition-duration: 280ms; }
   .row:is(:hover, :focus-visible),
   .row:is(:hover, :focus-visible) :is(.meta, .year) { color: var(--flood-ink); }
-  .row:is(:hover, :focus-visible) h3 { transform: translateX(clamp(0.75rem, 1.6vw, 1.75rem)); transition-duration: 300ms, 160ms; }
+  .row:is(:hover, :focus-visible) h3 {
+    color: transparent;
+    font-stretch: var(--stretch-max, 75%);
+    transform: translateX(clamp(0.75rem, 1.6vw, 1.75rem));
+    transition-duration: 300ms, 160ms, 520ms;
+  }
   @media (prefers-reduced-motion: no-preference) { .row:active h3 { scale: 0.98; } }
   .row:focus-visible { outline-color: var(--flood-ink); }
 
   /* Touch and narrow screens: the artwork sits in the row; no flood. */
   @media (hover: none), (max-width: 51.25em) {
-    .row { grid-template-columns: minmax(0, 1fr); }
+    .row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .row h3 { grid-row: auto; }
     .row::before { display: none; }
     .row:is(:hover, :focus-visible),
     .row:is(:hover, :focus-visible) .meta { color: inherit; }
     .row:is(:hover, :focus-visible) .meta { color: var(--color-secondary); }
     .row:is(:hover, :focus-visible) .year { color: var(--color-ink); }
-    .row:is(:hover, :focus-visible) h3 { transform: none; }
+    .row:is(:hover, :focus-visible) h3 { transform: none; color: inherit; font-stretch: 75%; }
+    .row h3 [data-case-title] { background: none; }
     .row:focus-visible { outline-color: var(--color-link); }
-    .thumb { display: block; grid-row: 1; inline-size: 100%; margin-block-end: 0.75rem; }
-    .meta { justify-items: start; grid-auto-flow: column; justify-content: start; gap: 1rem; padding: 0; }
+    .thumb { grid-column: 1; grid-row: 1; justify-self: stretch; inline-size: 100%; margin-block-end: 0.75rem; }
+    .meta { grid-column: 1; justify-items: start; grid-auto-flow: column; justify-content: start; gap: 1rem; padding: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .row::before { clip-path: none; opacity: 0; transition: opacity 200ms var(--ease-out-strong); }
     .row:is(:hover, :focus-visible)::before { opacity: 1; }
     .row h3 { transition: none; }
-    .row:is(:hover, :focus-visible) h3 { transform: none; }
+    .row:is(:hover, :focus-visible) h3 { transform: none; font-stretch: 75%; }
   }
 </style>
+
+<script>
+  import { gsap } from '../scripts/smooth';
+  import { fitStretch } from '../scripts/stretch';
+
+  const wide = matchMedia('(hover: hover) and (min-width: 51.3125em)');
+  if (wide.matches) fitStretch(document.querySelector('.cases') ?? document);
+  // Each name inks in from a light weight to its full 800 as it rises into view. Lighter is narrower, so it never overflows.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.cases .row h3').forEach((title) => {
+      gsap.fromTo(title, { '--wght': 300 }, {
+        '--wght': 800, ease: 'none',
+        scrollTrigger: { trigger: title, start: 'top bottom', end: 'top 62%', scrub: 0.4 },
+      });
+    });
+  }
+</script>

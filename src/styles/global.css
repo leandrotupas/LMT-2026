@@ -22,7 +22,7 @@
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-paper) var(--grain);
   color: var(--color-ink);
   color-scheme: dark;
   transition: background-color 250ms var(--ease-out-strong), color 250ms var(--ease-out-strong);
@@ -32,7 +32,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-html:has(.art-viewer[open]) { overflow: hidden; }
+html:has(.art-viewer[open], .canvas[open]) { overflow: hidden; }
 html[data-theme='day'] { color-scheme: light; }
 
 body {
