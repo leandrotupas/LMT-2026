@@ -16,7 +16,7 @@ const portraitSet = [...smallPortraits, `${portrait.src} ${portrait.width}w`].jo
 const [mailbox, domain] = profile.email.split('@');
 ---
 
-<BaseLayout title={`About · ${profile.name}`} description={profile.introduction}>
+<BaseLayout title={`About · ${profile.name}`} description={profile.introduction} contact={false}>
   <article class="about-page container" aria-labelledby="about-title">
     <header class="about-intro">
       <h1 id="about-title" class="type-poster" data-reveal>{profile.aboutHeading}</h1>
@@ -86,7 +86,7 @@ const [mailbox, domain] = profile.email.split('@');
     <section class="contact profile-section split layout-grid" aria-labelledby="contact">
       <h2 id="contact" tabindex="-1">Contact</h2>
       <div class="contact-details">
-        <p class="availability prose">{profile.availability}</p>
+        <p class="availability prose">{profile.availability.split(/(\S+-\S+)/).map((part) => (/\S-\S/.test(part) ? <span class="nowrap">{part}</span> : part))}</p>
         <address>
           <a class="email" href={`mailto:${profile.email}`} tabindex="0">{mailbox}<wbr />@{domain}</a>
           <ul class="profiles sample-links type-label plain-list" role="list">

@@ -6,6 +6,9 @@
   background: var(--color-paper);
 }
 
+/* Project pages have no case sheet, so the page itself clips the panel's overhang. Clip keeps sticky positioning. */
+main:has(.case-footer) { overflow-x: clip; }
+
 .case-page {
   container: case-page / inline-size;
   padding-block: clamp(1.25rem, 3vw, 2.5rem) var(--space-section);

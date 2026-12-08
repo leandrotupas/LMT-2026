@@ -7,7 +7,7 @@ import { profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title={`Page not found · ${profile.name}`} description={`This page isn’t here. Browse ${profile.name}’s work instead.`} noindex>
+<BaseLayout title={`Page not found · ${profile.name}`} description={`This page isn’t here. Browse ${profile.name}’s work instead.`} noindex contact={false}>
   <section class="lost" aria-labelledby="lost-title">
     <!-- The LMT square stands in for the zero: the one bold move on this page. -->
     <p class="code type-poster" aria-hidden="true">

@@ -48,7 +48,13 @@ Yancy chose this direction from three homepage concepts. The approved references
 - **On scroll:** the trail fades as the words part around the mark.
 - **Reduced motion:** a still hero with no trail.
 
-**Unslop polish (27 November 2026, approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
+**Frontend-design pass (8 December 2026).**
+- **Closing contact:** the Work index, the four case studies and the 18 project pages now end with a smaller version of the homepage contact: the availability line, the email address, Behance, LinkedIn and the résumé. Before, these pages ended at a "Back to" link with no way to get in touch. The homepage and About already end with contact, and the 404 page leads back to the work, so those three are unchanged.
+- **The email address** breaks only at the @ on narrow screens, never mid-word. "Remote-friendly" stays on one line.
+- **Case openers** size themselves from the frame's own width. A desktop scrollbar no longer leaves thin strips of the case color above and below artwork that should fill the frame.
+- **Project pages** no longer scroll sideways by 8 px at desktop widths.
+
+, approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
 - **Spacing:** every value sits on the 4 px scale.
 - **Accent:** yellow-green is reserved for TUPAS, the band, focus, selection, the current Work category and one action per page. Links and hovers stay bone, with a soft underline.
 - **Depth:** no drop shadows on the night ground; only the floating preview keeps a small soft one.

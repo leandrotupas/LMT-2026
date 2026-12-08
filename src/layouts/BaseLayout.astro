@@ -3,6 +3,7 @@ import displayFont from '../assets/fonts/bricolage-grotesque-wdth-latin.woff2?ur
 import { profile } from '../data/profile';
 import ArtworkViewer from '../components/ArtworkViewer.astro';
 import CursorBadge from '../components/CursorBadge.astro';
+import HomeContact from '../components/HomeContact.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/global.css';
 import '../styles/transitions.css';
@@ -16,9 +17,11 @@ interface Props {
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
   share?: { slug: string; alt: string };
+  /** Close the page with the contact details. Off where the page already ends with them (home, About) and on the 404. */
+  contact?: boolean;
 }
 
-const { title, description, artworkViewer = false, bleed = false, noindex = false, share } = Astro.props;
+const { title, description, artworkViewer = false, bleed = false, noindex = false, share, contact = true } = Astro.props;
 const sharePath = `/images/share/${share?.slug ?? 'portfolio'}.jpg`;
 const shareAlt = share?.alt ?? `${profile.name} with the Advenient playbook, KOTA event cover and Wünderbar business cards.`;
 const canonical = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -137,6 +140,7 @@ const shareUrl = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
+    {contact && <footer><HomeContact compact /></footer>}
     {artworkViewer && <ArtworkViewer />}
     <CursorBadge />
     <script>

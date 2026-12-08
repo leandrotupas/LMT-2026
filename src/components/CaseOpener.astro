@@ -48,7 +48,11 @@ const widths = art ? [...[480, 840, 1200].filter((w) => w < width * 0.9), width]
   .opener-link {
     position: relative;
     display: block;
-    block-size: min(calc(100svh - var(--caption-band)), calc(100vw / var(--ratio)));
+    /* Sized from the frame's own width, not 100vw: a desktop scrollbar would otherwise leave slivers of field
+       above and below artwork that should fill the frame. */
+    inline-size: 100%;
+    aspect-ratio: var(--ratio);
+    max-block-size: calc(100svh - var(--caption-band));
     min-block-size: 18rem;
     overflow: hidden;
     background: var(--field);

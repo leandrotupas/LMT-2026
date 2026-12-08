@@ -143,6 +143,9 @@ a[data-hover-label]::after { content: attr(data-hover-label); }
   white-space: nowrap;
 }
 
+/* Keeps a hyphenated word such as "Remote-friendly" from breaking at its hyphen. */
+.nowrap { white-space: nowrap; }
+
 .container {
   inline-size: min(var(--content-width), calc(100% - 2 * var(--page-margin)));
   margin-inline: auto;

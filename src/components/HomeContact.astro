@@ -1,11 +1,20 @@
 ---
 import { profile } from '../data/profile';
+
+interface Props {
+  /** The smaller closing contact used at the end of the Work index, case studies and projects. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const [mailbox, domain] = profile.email.split('@');
+const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
 ---
 
-<section class="contact" aria-labelledby="home-contact-heading">
-  <h2 id="home-contact-heading" class="visually-hidden">Contact</h2>
-  <p class="availability">{profile.availability}</p>
-  <a class="mail type-poster" href={`mailto:${profile.email}`}>{profile.email}</a>
+<section class:list={['contact', { compact }]} aria-labelledby={headingId}>
+  <h2 id={headingId} class="visually-hidden">Contact</h2>
+  <p class="availability">{profile.availability.split(/(\S+-\S+)/).map((part) => (/\S-\S/.test(part) ? <span class="nowrap">{part}</span> : part))}</p>
+  <a class="mail type-poster" href={`mailto:${profile.email}`}>{mailbox}<wbr />@{domain}</a>
   <div class="foot type-label">
     <nav aria-label="Profiles">
       {profile.socialProfiles.map(({ name, url }) => <a href={url}>{name}</a>)}
@@ -55,9 +64,17 @@ import { profile } from '../data/profile';
     .mail:hover::after { transform: scaleX(1); transition-duration: 300ms; }
   }
 
+  /* Closing a page rather than the homepage: the same parts, at a size that doesn't compete with the work. */
+  .compact { padding-block-start: clamp(3rem, 10vh, 6rem); }
+  .compact .mail {
+    margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem);
+    font-size: clamp(2.25rem, 5.6vw, 6rem);
+  }
+
   .foot {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1.75rem;
     color: var(--color-secondary);
