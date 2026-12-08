@@ -1,8 +1,9 @@
 ---
 import { allArtwork, type PortfolioImage } from '../data/all-artwork';
 
-// Every image in the portfolio on one plane the visitor can drag around. Neighbours come from different
-// projects (taken in turn from each), and the columns are staggered so the plane reads as a wall, not a grid.
+// Every image in the portfolio on an endless wall the visitor can drag around. Neighbours come from different
+// projects (taken in turn from each), and the columns are staggered so the wall doesn't read as a grid.
+// The wall repeats: each column loops over its own height, and the columns loop across the width.
 const images = await allArtwork();
 const byProject = new Map<string, PortfolioImage[]>();
 for (const image of images) byProject.set(image.href, [...(byProject.get(image.href) ?? []), image]);
@@ -10,20 +11,21 @@ const queues = [...byProject.values()];
 const order: PortfolioImage[] = [];
 while (queues.some((queue) => queue.length)) for (const queue of queues) { const next = queue.shift(); if (next) order.push(next); }
 
-const columns = 9;
+const columns = 12;
 const tile = 260;
 const gap = 40;
-const offsets = [0, 150, 60, 210, 20, 170, 90, 230, 40];
+const offsets = [0, 150, 60, 210, 20, 170, 90, 230, 40, 120, 190, 70];
 const heights = offsets.map((offset) => offset + gap);
 const tiles = order.map((image) => {
   const column = heights.indexOf(Math.min(...heights));
   const height = Math.round((tile * image.height) / image.width);
-  const placed = { ...image, x: gap + column * (tile + gap), y: heights[column], height };
+  const placed = { ...image, x: column * (tile + gap), y: heights[column], height, column };
   heights[column] += height + gap;
   return placed;
 });
-const planeWidth = gap + columns * (tile + gap);
-const planeHeight = Math.max(...heights) + gap;
+// One period across, and one per column down (each column's own height, so it loops without a gap).
+const period = columns * (tile + gap);
+const columnPeriods = heights.map((height) => height);
 ---
 
 <button class="canvas-open type-label" type="button" data-canvas-open>See all {tiles.length} images</button>
@@ -34,10 +36,10 @@ const planeHeight = Math.max(...heights) + gap;
     <button class="canvas-close type-label" type="button" data-canvas-close>Close</button>
   </div>
   <div class="viewport" data-viewport>
-    <div class="plane" data-plane style={{ inlineSize: `${planeWidth}px`, blockSize: `${planeHeight}px` }}>
-      {tiles.map(({ src, width, height, alt, href, title, x, y, height: tileHeight }) => (
+    <div class="plane" data-plane data-period={period} data-columns={JSON.stringify(columnPeriods)}>
+      {tiles.map(({ src, width, height, alt, href, title, x, y, column, height: tileHeight }) => (
         <a class="tile" href={href} aria-label={`${title}. ${alt}`} draggable="false"
-          style={{ left: `${x}px`, top: `${y}px`, inlineSize: `${tile}px` }}>
+          data-x={x} data-y={y} data-column={column} style={{ inlineSize: `${tile}px` }}>
           <img src={src} width={width} height={height} alt="" loading="lazy" decoding="async" draggable="false"
             style={{ blockSize: `${tileHeight}px` }} />
           <span class="tile-title type-label" aria-hidden="true">{title}</span>
@@ -113,11 +115,14 @@ const planeHeight = Math.max(...heights) + gap;
   .viewport.is-dragging { cursor: grabbing; }
   .viewport.is-dragging .tile { pointer-events: none; }
 
-  .plane { position: absolute; inset-block-start: 0; inset-inline-start: 0; will-change: transform; }
+  .plane { position: absolute; inset: 0; }
 
   .tile {
     position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     display: block;
+    will-change: transform;
     color: var(--color-ink);
     text-decoration: none;
   }
@@ -153,54 +158,55 @@ const planeHeight = Math.max(...heights) + gap;
   if (dialog && opener) {
     const viewport = dialog.querySelector<HTMLElement>('[data-viewport]')!;
     const plane = dialog.querySelector<HTMLElement>('[data-plane]')!;
-    const tiles = [...plane.querySelectorAll<HTMLAnchorElement>('.tile')];
+    const period = Number(plane.dataset.period);
+    const columnPeriods: number[] = JSON.parse(plane.dataset.columns ?? '[]');
+    const tiles = [...plane.querySelectorAll<HTMLAnchorElement>('.tile')].map((element) => ({
+      element,
+      x: Number(element.dataset.x),
+      y: Number(element.dataset.y),
+      loop: columnPeriods[Number(element.dataset.column)],
+      height: 0,
+    }));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const wrap = (value: number, size: number) => ((value % size) + size) % size;
+    // The wall's offset. It grows without limit; every tile wraps it into view on its own.
     let x = 0, y = 0, vx = 0, vy = 0, glide = 0;
     let tween: gsap.core.Tween | undefined;
 
-    const bounds = () => {
-      const margin = 80;
-      const top = dialog.querySelector<HTMLElement>('.canvas-bar')!.offsetHeight;
-      return {
-        minX: Math.min(margin, innerWidth - plane.offsetWidth - margin), maxX: margin,
-        minY: Math.min(top + margin, innerHeight - plane.offsetHeight - margin), maxY: top + margin,
-      };
+    const place = () => {
+      for (const tile of tiles) {
+        // Each tile sits within one period of the screen, starting just off its top-left edge.
+        const left = wrap(tile.x + x + 300, period) - 300;
+        const top = wrap(tile.y + y + tile.height + 40, tile.loop) - tile.height - 40;
+        tile.element.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      }
     };
-    const clamp = () => {
-      const b = bounds();
-      x = Math.min(b.maxX, Math.max(b.minX, x));
-      y = Math.min(b.maxY, Math.max(b.minY, y));
-    };
-    const place = () => { plane.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
-    const moveTo = (nextX: number, nextY: number, animate = true) => {
+    const panBy = (dx: number, dy: number, animate = true) => {
       cancelAnimationFrame(glide);
       tween?.kill();
-      const target = { x: nextX, y: nextY };
-      const from = { x, y };
-      x = nextX; y = nextY; clamp();
-      target.x = x; target.y = y;
-      if (!animate || reduced.matches) { place(); return; }
-      x = from.x; y = from.y;
-      tween = gsap.to(from, { x: target.x, y: target.y, duration: 0.6, ease: 'power3.out', onUpdate: () => { x = from.x; y = from.y; place(); } });
+      if (!animate || reduced.matches) { x += dx; y += dy; place(); return; }
+      const state = { x, y };
+      tween = gsap.to(state, { x: x + dx, y: y + dy, duration: 0.6, ease: 'power3.out', onUpdate: () => { x = state.x; y = state.y; place(); } });
     };
 
     opener.addEventListener('click', () => {
       dialog.showModal();
       smoothScroller()?.stop();
-      // Start in the middle of the wall.
-      x = (innerWidth - plane.offsetWidth) / 2;
-      y = (innerHeight - plane.offsetHeight) / 2;
-      clamp(); place();
+      for (const tile of tiles) tile.height = tile.element.offsetHeight;
+      // Start with the middle of the first period on screen.
+      x = (innerWidth - period) / 2;
+      y = -120;
+      place();
       if (!reduced.matches) {
         // One entrance: the tiles in view settle outward from the centre.
         const cx = innerWidth / 2, cy = innerHeight / 2;
-        const visible = tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
-        visible.forEach((t) => {
-          const r = t.getBoundingClientRect();
+        for (const { element } of tiles) {
+          const r = element.getBoundingClientRect();
+          if (r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight) continue;
           const distance = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
-          t.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }],
+          element.animate([{ opacity: 0, scale: '0.9' }, { opacity: 1, scale: '1' }],
             { duration: 520, delay: Math.min(420, distance * 0.45), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
-        });
+        }
       }
     });
     dialog.addEventListener('close', () => smoothScroller()?.start());
@@ -227,7 +233,7 @@ const planeHeight = Math.max(...heights) + gap;
       vx = ((event.clientX - lastX) / dt) * 16; vy = ((event.clientY - lastY) / dt) * 16;
       x += event.clientX - lastX; y += event.clientY - lastY;
       lastX = event.clientX; lastY = event.clientY; lastT = event.timeStamp;
-      clamp(); place();
+      place();
     });
     const release = (event: PointerEvent) => {
       if (event.pointerId !== pointer) return;
@@ -235,8 +241,8 @@ const planeHeight = Math.max(...heights) + gap;
       viewport.classList.remove('is-dragging');
       if (!moved || reduced.matches) return;
       const step = () => {
-        x += vx; y += vy; vx *= 0.92; vy *= 0.92;
-        clamp(); place();
+        x += vx; y += vy; vx *= 0.94; vy *= 0.94;
+        place();
         if (Math.hypot(vx, vy) > 0.3) glide = requestAnimationFrame(step);
       };
       glide = requestAnimationFrame(step);
@@ -246,14 +252,14 @@ const planeHeight = Math.max(...heights) + gap;
     // A drag that ends over a tile must not open it.
     viewport.addEventListener('click', (event) => { if (moved) { event.preventDefault(); moved = false; } }, { capture: true });
 
-    // Wheel and trackpad pan the wall; arrow keys too. Focus brings a tile into view.
+    // Wheel and trackpad pan the wall; arrow keys too. Focus brings a tile to the centre.
     viewport.addEventListener('wheel', (event) => {
       event.preventDefault();
       cancelAnimationFrame(glide);
       tween?.kill();
       x -= event.shiftKey ? event.deltaY : event.deltaX;
       y -= event.shiftKey ? 0 : event.deltaY;
-      clamp(); place();
+      place();
     }, { passive: false });
     dialog.addEventListener('keydown', (event) => {
       const step = 160;
@@ -261,18 +267,17 @@ const planeHeight = Math.max(...heights) + gap;
       const move = moves[event.key];
       if (!move) return;
       event.preventDefault();
-      moveTo(x + move[0], y + move[1]);
+      panBy(move[0], move[1]);
     });
     plane.addEventListener('focusin', (event) => {
       const tile = (event.target as HTMLElement).closest<HTMLElement>('.tile');
       if (!tile) return;
+      // The browser may have scrolled the viewport to reach the tile; undo that and move the wall instead.
+      viewport.scrollTo(0, 0);
       const r = tile.getBoundingClientRect();
       const top = dialog.querySelector<HTMLElement>('.canvas-bar')!.offsetHeight;
       if (r.left >= 0 && r.right <= innerWidth && r.top >= top && r.bottom <= innerHeight) return;
-      // The browser may have scrolled the viewport to reach the tile; undo that and move the plane instead.
-      viewport.scrollTo(0, 0);
-      moveTo(innerWidth / 2 - tile.offsetLeft - tile.offsetWidth / 2, innerHeight / 2 - tile.offsetTop - tile.offsetHeight / 2);
+      panBy(innerWidth / 2 - (r.left + r.width / 2), innerHeight / 2 - (r.top + r.height / 2));
     });
-    addEventListener('resize', () => { if (dialog.open) { clamp(); place(); } });
   }
 </script>

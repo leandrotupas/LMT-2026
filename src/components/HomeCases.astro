@@ -15,11 +15,12 @@ import ProjectName from './ProjectName.astro';
       return (
         <li>
           <a class="row" href={project.href} data-case-link data-share-cover={project.sharesCover || undefined}
+            data-preview={`${asset}-${project.largestRendition}.webp`} data-preview-caption={project.applicationCaption}
             style={{ '--flood': project.identityColor, '--flood-ink': project.identityInk }}>
             <img class="thumb" src={`${asset}-480.webp`} srcset={`${asset}-240.webp 240w, ${asset}-480.webp 480w, ${asset}-${project.largestRendition}.webp ${project.largestRendition}w`}
               sizes="(max-width: 51.25em) calc(100vw - 2.5rem), (min-width: 90em) 192px, 13vw" width={project.width} height={project.height}
               alt={project.applicationAlt} loading="lazy" decoding="async" />
-            <h3 class="type-poster" data-stretch style={{ '--art': `url(${asset}-480.webp)` }}><span data-case-title><ProjectName title={project.title} titleParts={'titleParts' in project ? [...project.titleParts] : undefined} /></span></h3>
+            <h3 class="type-poster" data-stretch><span data-case-title><ProjectName title={project.title} titleParts={'titleParts' in project ? [...project.titleParts] : undefined} /></span></h3>
             <span class="meta type-label"><span class="year">{project.year}</span>{project.discipline}<span class="visually-hidden">, {projectFormats[project.format].label}</span></span>
           </a>
         </li>
@@ -92,12 +93,6 @@ import ProjectName from './ProjectName.astro';
     transition: transform 200ms var(--ease-out-strong), scale 160ms var(--ease-out-strong), font-stretch 260ms var(--ease-out-strong);
   }
 
-  /* On hover the letters become windows onto the case's own artwork, over its color. */
-  .row h3 [data-case-title] {
-    background: var(--art) center / cover no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
 
   .meta {
     display: grid;
@@ -124,7 +119,6 @@ import ProjectName from './ProjectName.astro';
   .row:is(:hover, :focus-visible),
   .row:is(:hover, :focus-visible) :is(.meta, .year) { color: var(--flood-ink); }
   .row:is(:hover, :focus-visible) h3 {
-    color: transparent;
     font-stretch: var(--stretch-max, 75%);
     transform: translateX(clamp(0.75rem, 1.6vw, 1.75rem));
     transition-duration: 300ms, 160ms, 520ms;
@@ -141,8 +135,7 @@ import ProjectName from './ProjectName.astro';
     .row:is(:hover, :focus-visible) .meta { color: inherit; }
     .row:is(:hover, :focus-visible) .meta { color: var(--color-secondary); }
     .row:is(:hover, :focus-visible) .year { color: var(--color-ink); }
-    .row:is(:hover, :focus-visible) h3 { transform: none; color: inherit; font-stretch: 75%; }
-    .row h3 [data-case-title] { background: none; }
+    .row:is(:hover, :focus-visible) h3 { transform: none; font-stretch: 75%; }
     .row:focus-visible { outline-color: var(--color-link); }
     .thumb { grid-column: 1; grid-row: 1; justify-self: stretch; inline-size: 100%; margin-block-end: 0.75rem; }
     .meta { grid-column: 1; justify-items: start; grid-auto-flow: column; justify-content: start; gap: 1rem; padding: 0; }

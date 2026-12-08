@@ -21,12 +21,24 @@ function measure(element: HTMLElement) {
   element.style.transition = 'none';
   element.style.fontStretch = `${MIN}%`;
   element.style.fontWeight = '800';
-  const narrow = textWidth(element);
-  element.style.fontStretch = `${MAX}%`;
-  const wide = textWidth(element);
+  // Measured on one line: a title that wraps at full width would otherwise look narrower than it is.
+  element.style.whiteSpace = 'nowrap';
+  const widthAt = (stretch: number) => { element.style.fontStretch = `${stretch}%`; return textWidth(element); };
+  // The width axis doesn't widen letters in a straight line, so find the widest stretch that fits by halving.
+  let fit = MIN;
+  if (widthAt(MIN) < available) {
+    if (widthAt(MAX) <= available) fit = MAX;
+    else {
+      let low = MIN, high = MAX;
+      for (let step = 0; step < 7; step++) {
+        const middle = (low + high) / 2;
+        if (widthAt(middle) <= available) low = middle; else high = middle;
+      }
+      fit = low;
+    }
+  }
   element.style.cssText = saved;
-  const fit = narrow >= available || wide <= narrow ? MIN : MIN + ((available - narrow) / (wide - narrow)) * (MAX - MIN);
-  element.style.setProperty('--stretch-max', `${Math.max(MIN, Math.min(MAX, fit)).toFixed(1)}%`);
+  element.style.setProperty('--stretch-max', `${Math.floor(Math.max(MIN, Math.min(MAX, fit)) * 10) / 10}%`);
 }
 
 export function fitStretch(root: ParentNode = document) {

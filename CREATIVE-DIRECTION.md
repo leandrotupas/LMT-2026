@@ -57,7 +57,22 @@ Yancy chose this direction from three homepage concepts. The approved references
 - **The purple band** now runs Yancy's seven skills instead of repeating the hero statement.
 - **Labels:** the year and detail sit side by side with a space between them, with no middle dot, on case studies and project pages. The Work index no longer adds "Case study" after the year inside the Case Studies section. Project names such as "500D — Selected Social Design" keep their original wording.
 
-, approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
+**Depth and oomph (8 December 2026, approved by Yancy).**
+- **Type that stretches:** Bricolage Grotesque runs from 75% to 100% width. The homepage case names and the next-project panels widen on hover, but only as far as their own line allows. Each title measures itself, so nothing ever overflows.
+- **Ink-in:** the homepage case names also ink in on scroll, from weight 300 to 800, as they rise into view.
+- **Artwork in the letters (tried and removed the same day):** Yancy preferred the floating preview, which stays on the homepage case rows.
+- **A room per case:** as a case study's page rises over its opener, the night takes on up to 16% of the case's color. That's teal for Advenient, red for KOTA, navy for Wünderbar and purple for YANCEYANCEREVOLUTION. Text contrast stays at 4.6:1 or better in night and day.
+- **Depth:** on wide screens, larger case-study artwork drifts against the text at two gentle speeds (36 px and 18 px) as the page scrolls. Nothing is cropped, faded or scaled.
+- **The LMT square on every next-project panel:** it sits in the panel's top corner, drawn in the panel's ink so the panel color shows through, and turns a quarter on hover.
+- **The Work canvas:** "See all 121 images" on the Work index opens a full-screen wall of every image in the portfolio, interleaved across projects.
+  - The wall is endless: its 12 columns repeat across, and each column loops over its own height, so there's never an edge.
+  - Visitors move around it by dragging with momentum, with the wheel or trackpad, or with the arrow keys.
+  - Selecting an image opens its project. Tab moves the wall to each focused image, and Escape closes it.
+- **Grain:** a faint film grain sits on the background, behind content and never over the work.
+- **Reduced motion:** no ink-in, stretch, drift, turn or momentum. The case color is applied at once.
+- **Not yet built:** a sound moment for YANCEYANCEREVOLUTION. It needs a short audio clip from one of Yancy's mixes.
+
+**Unslop polish (27 November 2026, approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
 - **Spacing:** every value sits on the 4 px scale.
 - **Accent:** yellow-green is reserved for TUPAS, the band, focus, selection, the current Work category and one action per page. Links and hovers stay bone, with a soft underline.
 - **Depth:** no drop shadows on the night ground; only the floating preview keeps a small soft one.
