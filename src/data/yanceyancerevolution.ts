@@ -40,7 +40,7 @@ function plate(file: string, width: number, height: number, caption: string, alt
 }
 
 function kitPage(file: string, page: number, title: string, alt: string, width = 1920) {
-  return plate(file, width, width * 9 / 16, `${title} · Brand kit, p. ${page}`, alt);
+  return plate(file, width, width * 9 / 16, `${title}, brand kit page ${page}`, alt);
 }
 
 export const kit = {

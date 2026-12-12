@@ -4,6 +4,7 @@ import portrait from '../assets/profile/yancy-portraits.jpg';
 import { profile } from '../data/profile';
 import { workSections } from '../data/work';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 
 const work = Object.fromEntries(workSections.flatMap(({ projects }) =>
   projects.map((project) => [project.slug, project] as const)
@@ -89,6 +90,7 @@ const [mailbox, domain] = profile.email.split('@');
         <p class="availability prose">{profile.availability.split(/(\S+-\S+)/).map((part) => (/\S-\S/.test(part) ? <span class="nowrap">{part}</span> : part))}</p>
         <address>
           <a class="email" href={`mailto:${profile.email}`} tabindex="0">{mailbox}<wbr />@{domain}</a>
+          <div class="copy"><CopyEmail /></div>
           <ul class="profiles sample-links type-label plain-list" role="list">
             {profile.socialProfiles.map(({ name, url }) => <li><a href={url} tabindex="0">{name}</a></li>)}
           </ul>
@@ -179,6 +181,7 @@ const [mailbox, domain] = profile.email.split('@');
     text-decoration-thickness: 0.055em;
     overflow-wrap: anywhere;
   }
+  .copy { margin-block: 0.75rem 0.25rem; }
   .profiles { margin-block-start: 0.5rem; }
   .back-to-about { margin-block-start: var(--space-related); }
   @container about-page (min-width: 35rem) {

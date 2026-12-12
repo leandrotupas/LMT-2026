@@ -11,6 +11,8 @@ export default defineConfig({
   output: 'static',
   site,
   trailingSlash: 'always',
+  // Linked pages are fetched when a visitor hovers or focuses a link, so the next page is ready on click.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   server: { host: '127.0.0.1' },
   devToolbar: { enabled: false },
   integrations: [{

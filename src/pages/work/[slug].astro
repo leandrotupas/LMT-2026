@@ -18,10 +18,17 @@ const sizes: Record<string, string> = {
   pairs: '(min-width: 90em) 644px, (min-width: 48em) 46vw, calc(100vw - 2rem)',
   spreads: '(min-width: 64em) 1000px, calc(100vw - 2rem)',
 };
+// Posters smaller than a gallery column (about 420 px) would sit at uneven widths in the grid, so that gallery
+// becomes a wall at one shared height instead.
+function isWall(group: { layout: string; items: { width: number }[] }) {
+  return group.layout === 'posters' && group.items.some(({ width }) => width < 420);
+}
 ---
 
 <BaseLayout title={`${project.title} · ${category.title} · ${profile.name}`} description={project.description}
-  share={{ slug: project.slug, alt: `${project.title}. ${cover.alt}` }} artworkViewer>
+  share={{ slug: project.slug, alt: `${project.title}. ${cover.alt}` }} artworkViewer
+  work={{ name: project.title, year: project.year, description: project.description,
+    trail: [{ name: 'Work', href: '/work/' }, { name: category.title, href: category.href }, { name: project.title, href: `/work/${project.slug}/` }] }}>
   <article class="folio case-page container" aria-labelledby="project-heading" data-project={project.slug}>
     <nav class="breadcrumb type-label" aria-label="Breadcrumb">
       <a href="/work/" tabindex="0">Work</a><span aria-hidden="true">/</span><a href={category.href} tabindex="0">{category.title}</a>
@@ -44,7 +51,8 @@ const sizes: Record<string, string> = {
     {groups.map((group, i) => (
       <section class="gallery chapter" aria-labelledby={`gallery-${i}`}>
         <h2 id={`gallery-${i}`}>{group.title}</h2>
-        <div class={`plates ${group.layout}`}>
+        <div class:list={['plates', group.layout, { wall: isWall(group) }]}
+          style={isWall(group) ? { '--wall-height': `${Math.min(...group.items.map(({ height }) => height))}px` } : undefined}>
           {group.items.map((art) => <ProjectPlate {art} sizes={sizes[group.layout]} />)}
         </div>
       </section>
@@ -77,6 +85,17 @@ const sizes: Record<string, string> = {
   .credit { margin-block-start: 1rem; color: var(--color-secondary); }
   .plates { display: grid; align-items: start; gap: clamp(2rem, 4.5vw, 4rem) var(--grid-gap); margin-block-start: var(--space-related); }
   .plates.spreads { max-inline-size: 62.5rem; margin-inline: auto; }
+  /* The poster wall: every poster at one height, the shortest original's, so none is enlarged. On phones the
+     height also follows the screen, so two posters can share a row. Captions keep to their poster's width. */
+  .plates.wall { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .plates.wall :global(.project-plate) { flex: none; }
+  .plates.wall :global(.art-link) {
+    inline-size: auto;
+    block-size: min(var(--wall-height), 46vw);
+    aspect-ratio: var(--art-ratio);
+  }
+  .plates.wall :global(.art-link img) { block-size: 100%; }
+  .plates.wall :global(figcaption) { contain: inline-size; }
   @container case-page (min-width: 32rem) {
     .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

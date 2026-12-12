@@ -20,7 +20,9 @@ const washColor = flagships.find(({ slug }) => slug === project.slug)?.identityC
 ---
 
 <BaseLayout title={`${title} · ${subject} · ${profile.name}`} description={project.introduction}
-  share={{ slug: entry.slug, alt: `${title}. ${entry.alt}` }} artworkViewer bleed>
+  share={{ slug: entry.slug, alt: `${title}. ${entry.alt}` }} artworkViewer bleed
+  work={{ name: title, year, description: project.introduction,
+    trail: [{ name: 'Work', href: '/work/' }, { name: category.title, href: category.href }, { name: title, href: entry.href }] }}>
   <slot name="opener" />
   <div class="case-sheet" style={washColor ? { '--wash-color': washColor } : undefined}>
   <article class="case-page container" aria-labelledby="case-heading" data-project={project.slug}>

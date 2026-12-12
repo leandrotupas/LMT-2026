@@ -37,11 +37,10 @@ const columnPeriods = heights.map((height) => height);
   </div>
   <div class="viewport" data-viewport>
     <div class="plane" data-plane data-period={period} data-columns={JSON.stringify(columnPeriods)}>
-      {tiles.map(({ src, width, height, alt, href, title, x, y, column, height: tileHeight }) => (
+      {tiles.map(({ src, width, height, alt, href, title, x, y, column }) => (
         <a class="tile" href={href} aria-label={`${title}. ${alt}`} draggable="false"
-          data-x={x} data-y={y} data-column={column} style={{ inlineSize: `${tile}px` }}>
-          <img src={src} width={width} height={height} alt="" loading="lazy" decoding="async" draggable="false"
-            style={{ blockSize: `${tileHeight}px` }} />
+          data-x={x} data-y={y} data-column={column}>
+          <img src={src} width={width} height={height} alt="" loading="lazy" decoding="async" draggable="false" />
           <span class="tile-title type-label" aria-hidden="true">{title}</span>
         </a>
       ))}
@@ -118,6 +117,7 @@ const columnPeriods = heights.map((height) => height);
   .plane { position: absolute; inset: 0; }
 
   .tile {
+    inline-size: var(--tile, 260px);
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
@@ -129,6 +129,7 @@ const columnPeriods = heights.map((height) => height);
   .tile img {
     display: block;
     inline-size: 100%;
+    block-size: auto;
     box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.5);
     transition: scale 220ms var(--ease-out-strong);
   }
@@ -168,6 +169,13 @@ const columnPeriods = heights.map((height) => height);
       height: 0,
     }));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // On narrow screens the whole wall is drawn smaller, so several images fit across.
+    let scale = 1;
+    const fit = () => {
+      scale = innerWidth < 640 ? 0.6 : 1;
+      plane.style.setProperty('--tile', `${Math.round(260 * scale)}px`);
+      for (const tile of tiles) tile.height = tile.element.offsetHeight;
+    };
     const wrap = (value: number, size: number) => ((value % size) + size) % size;
     // The wall's offset. It grows without limit; every tile wraps it into view on its own.
     let x = 0, y = 0, vx = 0, vy = 0, glide = 0;
@@ -176,8 +184,8 @@ const columnPeriods = heights.map((height) => height);
     const place = () => {
       for (const tile of tiles) {
         // Each tile sits within one period of the screen, starting just off its top-left edge.
-        const left = wrap(tile.x + x + 300, period) - 300;
-        const top = wrap(tile.y + y + tile.height + 40, tile.loop) - tile.height - 40;
+        const left = wrap(tile.x * scale + x + 300, period * scale) - 300;
+        const top = wrap(tile.y * scale + y + tile.height + 40, tile.loop * scale) - tile.height - 40;
         tile.element.style.transform = `translate3d(${left}px, ${top}px, 0)`;
       }
     };
@@ -192,9 +200,9 @@ const columnPeriods = heights.map((height) => height);
     opener.addEventListener('click', () => {
       dialog.showModal();
       smoothScroller()?.stop();
-      for (const tile of tiles) tile.height = tile.element.offsetHeight;
+      fit();
       // Start with the middle of the first period on screen.
-      x = (innerWidth - period) / 2;
+      x = (innerWidth - period * scale) / 2;
       y = -120;
       place();
       if (!reduced.matches) {
@@ -279,5 +287,6 @@ const columnPeriods = heights.map((height) => height);
       if (r.left >= 0 && r.right <= innerWidth && r.top >= top && r.bottom <= innerHeight) return;
       panBy(innerWidth / 2 - (r.left + r.width / 2), innerHeight / 2 - (r.top + r.height / 2));
     });
+    addEventListener('resize', () => { if (dialog.open) { fit(); place(); } });
   }
 </script>

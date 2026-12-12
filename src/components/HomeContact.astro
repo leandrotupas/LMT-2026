@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import CopyEmail from './CopyEmail.astro';
 
 interface Props {
   /** The smaller closing contact used at the end of the Work index, case studies and projects. */
@@ -11,10 +12,11 @@ const [mailbox, domain] = profile.email.split('@');
 const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
 ---
 
-<section class:list={['contact', { compact }]} aria-labelledby={headingId}>
+<section id="contact" class:list={['contact', { compact }]} aria-labelledby={headingId} tabindex="-1">
   <h2 id={headingId} class="visually-hidden">Contact</h2>
   <p class="availability">{profile.availability.split(/(\S+-\S+)/).map((part) => (/\S-\S/.test(part) ? <span class="nowrap">{part}</span> : part))}</p>
   <a class="mail type-poster" href={`mailto:${profile.email}`}>{mailbox}<wbr />@{domain}</a>
+  <div class="copy"><CopyEmail /></div>
   <div class="foot type-label">
     <nav aria-label="Profiles">
       {profile.socialProfiles.map(({ name, url }) => <a href={url}>{name}</a>)}
@@ -25,6 +27,7 @@ const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
 </section>
 
 <style>
+  .contact:focus:not(:focus-visible) { outline: none; }
   .contact {
     padding: clamp(4rem, 14vh, 10rem) var(--page-margin) 2rem;
     border-block-start: 1px solid var(--color-divider);
@@ -39,7 +42,7 @@ const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
   .mail {
     position: relative;
     display: inline-block;
-    margin-block: clamp(1.25rem, 3vh, 2rem) clamp(4rem, 12vh, 8.75rem);
+    margin-block: clamp(1.25rem, 3vh, 2rem) 1.25rem;
     color: var(--color-ink);
     font-size: clamp(2.75rem, 8.4vw, 9.75rem);
     line-height: 0.9;
@@ -66,10 +69,12 @@ const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
 
   /* Closing a page rather than the homepage: the same parts, at a size that doesn't compete with the work. */
   .compact { padding-block-start: clamp(3rem, 10vh, 6rem); }
+  .copy { margin-block-end: clamp(4rem, 12vh, 8.75rem); }
   .compact .mail {
-    margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem);
+    margin-block: 1rem;
     font-size: clamp(2.25rem, 5.6vw, 6rem);
   }
+  .compact .copy { margin-block-end: clamp(2.5rem, 7vh, 4.5rem); }
 
   .foot {
     display: flex;

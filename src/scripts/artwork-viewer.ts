@@ -113,6 +113,24 @@ function enhanceViewer(dialog: HTMLDialogElement) {
       show(current + step, step, false);
     }
   });
+  // On touch, a horizontal swipe moves to the next or previous artwork, unless the artwork is zoomed (then a
+  // swipe pans it). Vertical movement and short drags are left alone.
+  const stage = dialog.querySelector<HTMLElement>('.viewer-stage')!;
+  let swipe: { x: number; y: number } | undefined;
+  stage.addEventListener('touchstart', (event) => {
+    swipe = event.touches.length === 1 && zoomButton.getAttribute('aria-pressed') !== 'true'
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : undefined;
+  }, { passive: true });
+  stage.addEventListener('touchend', (event) => {
+    if (!swipe || closing || artworks.length < 2) return;
+    const dx = event.changedTouches[0].clientX - swipe.x;
+    const dy = event.changedTouches[0].clientY - swipe.y;
+    swipe = undefined;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const step = dx < 0 ? 1 : -1;
+    show(current + step, step, true);
+  }, { passive: true });
+
   closeButton.addEventListener('click', (event) => {
     if (closing) return;
     if (!event.detail || document.documentElement.dataset.input === 'keyboard' || reduced.matches || !canAnimate) { dialog.close(); return; }

@@ -1,0 +1,60 @@
+---
+import { profile } from '../data/profile';
+---
+
+<!-- A mailto link does nothing for visitors without a mail app, so the address can also be copied.
+     It shows from first paint when scripting is on, so nothing shifts; without a clipboard it is removed. -->
+<span class="copy-email" data-copy-email>
+  <button class="copy-button type-label" type="button" data-email={profile.email}>Copy email address</button>
+  <span class="copy-status type-label" role="status" aria-live="polite"></span>
+</span>
+
+<style>
+  .copy-email {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+  .copy-email[hidden] { display: none; }
+  @media (scripting: none) { .copy-email { display: none; } }
+
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding: 0 1.125rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out-strong), color 160ms var(--ease-out-strong), scale 160ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .copy-button:hover { background: var(--color-ink); color: var(--color-paper); }
+  }
+  .copy-button:active { scale: 0.97; }
+  .copy-status { color: var(--color-secondary); }
+
+  @media (prefers-reduced-motion: reduce) { .copy-button { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((wrapper) => {
+    if (!navigator.clipboard?.writeText) { wrapper.hidden = true; return; }
+    const button = wrapper.querySelector<HTMLButtonElement>('button')!;
+    const status = wrapper.querySelector<HTMLElement>('.copy-status')!;
+    let reset = 0;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? '');
+        status.textContent = 'Copied to your clipboard';
+      } catch {
+        status.textContent = 'Couldn’t copy. Select the address above instead.';
+      }
+      reset = window.setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  });
+</script>

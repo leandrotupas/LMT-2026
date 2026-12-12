@@ -19,13 +19,46 @@ interface Props {
   share?: { slug: string; alt: string };
   /** Close the page with the contact details. Off where the page already ends with them (home, About) and on the 404. */
   contact?: boolean;
+  /** The work this page presents, for search engines: its name, year, summary and place in the Work index. */
+  work?: { name: string; year: string | number; description: string; trail: { name: string; href: string }[] };
 }
 
-const { title, description, artworkViewer = false, bleed = false, noindex = false, share, contact = true } = Astro.props;
+const { title, description, artworkViewer = false, bleed = false, noindex = false, share, contact = true, work } = Astro.props;
 const sharePath = `/images/share/${share?.slug ?? 'portfolio'}.jpg`;
 const shareAlt = share?.alt ?? `${profile.name} with the Advenient playbook, KOTA event cover and Wünderbar business cards.`;
 const canonical = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const shareUrl = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
+
+// Structured data: who made the site on every page, and on work pages the piece itself and its breadcrumb.
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const person = {
+  '@type': 'Person',
+  '@id': absolute('/#yancy'),
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.introduction,
+  url: absolute('/'),
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Davao City', addressCountry: 'PH' },
+  knowsAbout: [...profile.skills],
+  sameAs: profile.socialProfiles.map(({ url }) => url),
+};
+const graph: Record<string, unknown>[] = [person];
+if (work && !noindex) {
+  graph.push({
+    '@type': 'CreativeWork',
+    name: work.name,
+    dateCreated: String(work.year),
+    description: work.description,
+    url: absolute(Astro.url.pathname),
+    image: shareUrl,
+    creator: { '@id': person['@id'] },
+  }, {
+    '@type': 'BreadcrumbList',
+    itemListElement: work.trail.map(({ name, href }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: absolute(href) })),
+  });
+}
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -62,6 +95,7 @@ const shareUrl = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
         @view-transition { navigation: auto; }
       }
     </style>
+    <script type="application/ld+json" set:html={structuredData} />
     <slot name="head" />
     <script is:inline>
       // Apply a saved day-mode choice before first paint, so the page never flashes the other theme.
@@ -143,6 +177,13 @@ const shareUrl = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
     {contact && <footer><HomeContact compact /></footer>}
     {artworkViewer && <ArtworkViewer />}
     <CursorBadge />
+    <!-- Prefetch is for pages only. Links to files (full-size artwork, PDFs) load when opened, not on hover.
+         Inline, so it runs before the deferred prefetch script attaches its listeners. -->
+    <script is:inline>
+      document.querySelectorAll('a[href]').forEach(function (link) {
+        if (/\.[a-z0-9]+$/i.test(new URL(link.href, location.href).pathname)) link.setAttribute('data-astro-prefetch', 'false');
+      });
+    </script>
     <script>
       import '../scripts/motion';
     </script>

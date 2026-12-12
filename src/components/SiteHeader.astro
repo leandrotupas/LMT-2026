@@ -25,6 +25,21 @@ const currentWork = pathname === '/work/' ? 'page' : pathname.startsWith('/work/
 </header>
 
 <script>
+  import { scrollToTarget } from '../scripts/smooth';
+
+  // Contact: every page except the 404 ends with the contact details. When this page has them, the link goes
+  // there instead of leaving the work for About. Without JavaScript it still opens About's contact section.
+  const contactLink = document.querySelector<HTMLAnchorElement>('[data-contact-link]');
+  const contactHere = document.getElementById('contact');
+  if (contactLink && contactHere && location.pathname !== '/about/') {
+    contactLink.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, '', '#contact');
+      scrollToTarget(contactHere, { immediate: matchMedia('(prefers-reduced-motion: reduce)').matches });
+    });
+  }
+
   // Davao local time, refreshed on the minute.
   const clock = document.querySelector<HTMLElement>('[data-clock]');
   if (clock) {
@@ -132,6 +147,9 @@ const currentWork = pathname === '/work/' ? 'page' : pathname.startsWith('/work/
   }
 
   @media (min-width: 64em) { .local-time { display: block; } }
+  /* The time arrives after the page paints; its slot is held at the widest time (", 10:00 AM") so the centred
+     line never shifts. */
+  .local-time [data-clock] { display: inline-block; min-inline-size: 4.9em; }
 
   .theme-toggle {
     display: grid;

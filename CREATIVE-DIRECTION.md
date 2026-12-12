@@ -72,6 +72,17 @@ Yancy chose this direction from three homepage concepts. The approved references
 - **Reduced motion:** no ink-in, stretch, drift, turn or momentum. The case color is applied at once.
 - **Not yet built:** a sound moment for YANCEYANCEREVOLUTION. It needs a short audio clip from one of Yancy's mixes.
 
+**Gaps and features pass (12 December 2026, requested by Yancy).**
+- **Poster wall:** a poster gallery whose originals are narrower than a column (Music Posters, 217–431 px wide) is laid out at one shared height, the shortest original's (325 px). On phones the height also follows the screen. No poster is shown larger than its own file, and each caption keeps to its poster's width.
+- **Captions:** the YANCEYANCEREVOLUTION kit captions read "Sonic identity, brand kit page 6" instead of using a middle dot.
+- **Copy email address:** every contact block has a button that copies the address and confirms "Copied to your clipboard". It helps visitors whose mailto links open nothing, and it's hidden where the clipboard isn't available.
+- **Contact link:** on any page that ends with the contact details (all but the 404 page), the header's Contact link scrolls there instead of leaving the work for About. Without JavaScript it still opens About's contact section.
+- **Viewer:** on touch, a horizontal swipe moves to the next or previous artwork. A swipe on zoomed artwork still pans it.
+- **Work canvas on phones:** the wall is drawn at 60% size below 640 px wide, so about 14 images show at once instead of one and a half.
+- **Search engines:** every page describes Yancy as a Person (role, Davao City, skills, Behance and LinkedIn). Case-study and project pages add the work itself and its breadcrumb: Work, then the section, then the project.
+- **Faster pages:** hovering or focusing a page link loads that page in advance, so it opens at once. Links to full-size artwork and PDFs are never preloaded.
+- **Header clock:** its slot is held at full width, so the line no longer shifts when the time appears.
+
 **Unslop polish (27 November 2026, approved by Yancy).** A pass with the unslop skill rated the site as light slop and polished it in place:
 - **Spacing:** every value sits on the 4 px scale.
 - **Accent:** yellow-green is reserved for TUPAS, the band, focus, selection, the current Work category and one action per page. Links and hovers stay bone, with a soft underline.
