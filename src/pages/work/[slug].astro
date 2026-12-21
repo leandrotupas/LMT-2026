@@ -46,6 +46,11 @@ function isWall(group: { layout: string; items: { width: number }[] }) {
         <div><dt>Year</dt><dd>{project.year}</dd></div>
         <div><dt>Role</dt><dd>{project.role}</dd></div>
         <div><dt>Section</dt><dd><a href={category.href} tabindex="0">{category.title}</a></dd></div>
+        {project.documents && (
+          <div><dt>Files</dt><dd>{project.documents.map(({ label, href, pages }) => (
+            <a href={href} type="application/pdf" tabindex="0">{label} <span>(PDF, {pages} pages)</span></a>
+          ))}</dd></div>
+        )}
       </dl>
     </header>
     <CaseOpener plate={cover} sharesCover />

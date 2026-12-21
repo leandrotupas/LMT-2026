@@ -791,5 +791,146 @@
         ]
       }
     ]
+  },
+  "common-room": {
+    "coverSet": "/images/work/common-room-thumb.webp 240w, /images/projects/common-room/cover-480.webp 480w, /images/work/common-room.webp 958w",
+    "groups": [
+      {
+        "title": "The mark",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/common-room/primary-logo.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/primary-logo-480.webp 480w, /images/projects/common-room/primary-logo-900.webp 900w, /images/projects/common-room/primary-logo.webp 1920w",
+            "caption": "Primary logo",
+            "alt": "The running-figure symbol beside the two-line Common Room Social House wordmark, in cream on deep brown."
+          },
+          {
+            "src": "/images/projects/common-room/logo-on-colors.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/logo-on-colors-480.webp 480w, /images/projects/common-room/logo-on-colors-900.webp 900w, /images/projects/common-room/logo-on-colors.webp 1920w",
+            "caption": "Logo on the five brand colors",
+            "alt": "The symbol repeated on deep brown, orange, teal, charcoal and soft yellow panels."
+          },
+          {
+            "src": "/images/projects/common-room/iconography.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/iconography-480.webp 480w, /images/projects/common-room/iconography-900.webp 900w, /images/projects/common-room/iconography.webp 1920w",
+            "caption": "Iconography pattern",
+            "alt": "Tilted running-figure icons in brown, orange, teal and cream scattered across white."
+          }
+        ]
+      },
+      {
+        "title": "Color and type",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/common-room/primary-palette.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/primary-palette-480.webp 480w, /images/projects/common-room/primary-palette-900.webp 900w, /images/projects/common-room/primary-palette.webp 1920w",
+            "caption": "Primary color palette",
+            "alt": "Deep Orange and Orange swatches with their HEX, RGB and CMYK values."
+          },
+          {
+            "src": "/images/projects/common-room/secondary-palette.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/secondary-palette-480.webp 480w, /images/projects/common-room/secondary-palette-900.webp 900w, /images/projects/common-room/secondary-palette.webp 1920w",
+            "caption": "Secondary color palette",
+            "alt": "Teal, Charcoal and Soft Yellow swatches with their values."
+          },
+          {
+            "src": "/images/projects/common-room/combinations.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/combinations-480.webp 480w, /images/projects/common-room/combinations-900.webp 900w, /images/projects/common-room/combinations.webp 1920w",
+            "caption": "Accepted color combinations",
+            "alt": "The line “Come in, we’re making something.” set in four approved color pairs, each with its contrast ratio."
+          },
+          {
+            "src": "/images/projects/common-room/typeface.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/typeface-480.webp 480w, /images/projects/common-room/typeface-900.webp 900w, /images/projects/common-room/typeface.webp 1920w",
+            "caption": "Display typeface, Sora",
+            "alt": "A large Sora “Aa” above a sample sentence, with leading and tracking notes."
+          }
+        ]
+      },
+      {
+        "title": "Photography",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/common-room/photography.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/photography-480.webp 480w, /images/projects/common-room/photography-900.webp 900w, /images/projects/common-room/photography.webp 1920w",
+            "caption": "Photographic style",
+            "alt": "A tilted grid of candid photographs of people gathering, laughing and working together."
+          },
+          {
+            "src": "/images/projects/common-room/bento.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/bento-480.webp 480w, /images/projects/common-room/bento-900.webp 900w, /images/projects/common-room/bento.webp 1920w",
+            "caption": "Brand kit overview",
+            "alt": "A bento grid that brings together the type, logo, tagline, photography, symbol and palette."
+          }
+        ]
+      },
+      {
+        "title": "Brand kit",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/common-room/linkedin.webp",
+            "width": 1584,
+            "height": 396,
+            "srcset": "/images/projects/common-room/linkedin-480.webp 480w, /images/projects/common-room/linkedin-900.webp 900w, /images/projects/common-room/linkedin.webp 1584w",
+            "caption": "LinkedIn banner",
+            "alt": "The cream horizontal logo on an orange-to-teal mesh gradient."
+          },
+          {
+            "src": "/images/projects/common-room/x-header.webp",
+            "width": 1500,
+            "height": 500,
+            "srcset": "/images/projects/common-room/x-header-480.webp 480w, /images/projects/common-room/x-header-900.webp 900w, /images/projects/common-room/x-header.webp 1500w",
+            "caption": "X header",
+            "alt": "The cream horizontal logo centered on the orange and teal mesh."
+          },
+          {
+            "src": "/images/projects/common-room/youtube.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/youtube-480.webp 480w, /images/projects/common-room/youtube-900.webp 900w, /images/projects/common-room/youtube.webp 1920w",
+            "caption": "YouTube banner",
+            "alt": "The cream horizontal logo on a wide orange, charcoal and teal mesh."
+          },
+          {
+            "src": "/images/projects/common-room/profile.webp",
+            "width": 800,
+            "height": 800,
+            "srcset": "/images/projects/common-room/profile-480.webp 480w, /images/projects/common-room/profile.webp 800w",
+            "caption": "Profile picture",
+            "alt": "The cream symbol on a deep brown square."
+          },
+          {
+            "src": "/images/projects/common-room/mesh.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/common-room/mesh-480.webp 480w, /images/projects/common-room/mesh-900.webp 900w, /images/projects/common-room/mesh.webp 1920w",
+            "caption": "Mesh texture",
+            "alt": "A soft gradient of orange, deep brown, charcoal and teal."
+          }
+        ]
+      }
+    ]
   }
 }

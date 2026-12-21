@@ -142,6 +142,12 @@ export const workSections: WorkSection[] = [
   ]),
   artworkSection('personal-work', 'Personal work', [
     {
+      slug: 'common-room', title: 'Common Room Social House', year: 2026,
+      caption: 'Brand guidelines cover',
+      alt: 'A cream running-figure mark, cropped large on deep brown, beside the title Common Room Social House Brand Guidelines.',
+      width: 958, height: 539,
+    },
+    {
       slug: 'japanese-type', title: 'Japanese Typography Study', year: 2026,
       caption: 'Dimensional lettering study',
       alt: '“Will It Be Like This Forever?” in red, orange and blue dimensional lettering.',

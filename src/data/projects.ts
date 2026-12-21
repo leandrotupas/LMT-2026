@@ -5,6 +5,7 @@ interface ProjectNotes {
   role: string;
   description: string;
   credit?: string;
+  documents?: { label: string; href: string; pages: number }[];
 }
 
 const notes: Record<keyof typeof artwork, ProjectNotes> = {
@@ -64,6 +65,11 @@ const notes: Record<keyof typeof artwork, ProjectNotes> = {
   pionative: {
     role: 'Campaign graphics at SUM Digital',
     description: 'I adapted a Kubernetes guide campaign for landscape, portrait and square placements, keeping the headline and guide recognizable across formats.',
+  },
+  'common-room': {
+    role: 'Brand identity and guidelines',
+    description: 'I created the identity for Common Room Social House, a block of studios, cafés and galleries where artists, makers and neighbors share one long table. The guidelines set out the running-figure mark, five colors, Sora type and a candid photographic style, with a kit of logos, icons and social banners.',
+    documents: [{ label: 'Brand guidelines', href: '/portfolio/common-room-brand-guidelines.pdf', pages: 41 }],
   },
   'japanese-type': {
     role: 'Personal lettering study',

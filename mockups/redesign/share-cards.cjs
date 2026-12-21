@@ -1,5 +1,5 @@
 // Link-preview cards (1200 × 630) in the Gallery style, from the site's own project data and images.
-// Run with the site's preview stopped: node mockups/redesign/share-cards.js (needs Playwright). Writes public/images/share/*.jpg.
+// Run with the site's preview stopped: node mockups/redesign/share-cards.cjs (needs Playwright). Writes public/images/share/*.jpg.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const R='/home/user/LMT-2026',RD=R+'/mockups/redesign',OUT=R+'/public/images/share';
 const b64=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64');
