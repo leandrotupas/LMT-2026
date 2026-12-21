@@ -19,7 +19,7 @@ const headingId = compact ? 'page-contact-heading' : 'home-contact-heading';
   </div>
   <div class="foot type-label">
     <nav aria-label="Profiles and résumé">
-      <a href={profile.resume.href} type="application/pdf">Download résumé <span class="quiet">(PDF, {profile.resume.pages} pages)</span></a>
+      <a href={profile.resume.href} type="application/pdf">Download résumé <span class="quiet">(PDF, {profile.resume.pages} {profile.resume.pages === 1 ? 'page' : 'pages'})</span></a>
       {profile.socialProfiles.map(({ name, url }) => <a href={url}>{name}</a>)}
     </nav>
     <span class="quiet">© 2026 {profile.name}, {profile.location}</span>

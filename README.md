@@ -35,7 +35,7 @@ npm.cmd run preview
 | `src/styles/` | Design tokens, local fonts, type, focus, grid and native page transitions |
 | `src/data/profile.ts` | Verified public profile copy, email and professional links |
 | `src/pages/about.astro`, `src/assets/profile/yancy-portraits.jpg` | Biography, complete portrait strip, experience, education, skills, core tools, résumé and contact details |
-| `public/portfolio/yancy-tupas-resume.pdf` | The two-page résumé from the confirmed Drive folder, served as a local download |
+| `public/portfolio/yancy-tupas-resume.pdf` | The one-page résumé Yancy supplied on 21 December 2026, served as a local download |
 | `src/data/flagships.ts` | Public project titles, dates, disciplines, image descriptions and source colors |
 | `src/data/advenient.ts`, `kota.ts`, `wunderbar.ts` and matching folders in `src/assets/` | Case narratives, team credits, captions and source artwork |
 | `src/pages/work/yanceyancerevolution.astro`, `src/data/yanceyancerevolution.ts` | Freelance DJ identity case study with eight numbered brand-kit pages, mix covers and posters |

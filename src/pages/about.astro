@@ -26,7 +26,7 @@ const portraitSet = [...smallPortraits, `${portrait.src} ${portrait.width}w`].jo
         <dl class="glance type-label">
           <div><dt>Based in</dt><dd>{profile.location}</dd></div>
           <div><dt>Available</dt><dd>{profile.availability}</dd></div>
-          <div><dt>Résumé</dt><dd><a href={profile.resume.href} type="application/pdf" download>Download résumé <span>(PDF, {profile.resume.pages} pages)</span></a></dd></div>
+          <div><dt>Résumé</dt><dd><a href={profile.resume.href} type="application/pdf" download>Download résumé <span>(PDF, {profile.resume.pages} {profile.resume.pages === 1 ? 'page' : 'pages'})</span></a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
           <div><dt>Elsewhere</dt><dd class="inline">{profile.socialProfiles.map(({ name, url }) => <a href={url}>{name}</a>)}</dd></div>
         </dl>

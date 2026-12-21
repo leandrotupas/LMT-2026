@@ -71,7 +71,7 @@ def foot():
   <p class="ask">{E(AVAIL)}</p>
   <div class="ways">
     <a class="link" href="mailto:{EMAIL}">{EMAIL}</a>
-    <a class="link" href="{RESUME}">Download résumé (PDF, 2 pages)</a>
+    <a class="link" href="{RESUME}">Download résumé (PDF, 1 page)</a>
     {ways}
   </div>
   <small>© 2026 {NAME}, {PLACE}</small>
@@ -159,7 +159,7 @@ def salon():
     </div>
     <div class="facts">
       <p>{E(AVAIL)}</p>
-      <a class="link" href="{RESUME}">Download résumé (PDF, 2 pages)</a>
+      <a class="link" href="{RESUME}">Download résumé (PDF, 1 page)</a>
       <a class="link" href="mailto:{EMAIL}">{EMAIL}</a>
       {facts}
     </div>
