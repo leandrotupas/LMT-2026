@@ -1,5 +1,22 @@
 # Yancy Tupas · Creative direction
 
+
+## Gallery redesign (from 21 December 2026)
+
+Chosen concept: **Contact sheet** (`mockups/redesign/3-contact-sheet.html`).
+- **Job:** a hiring manager understands who Yancy is, sees the range and the four case studies, and finds the résumé and email within a minute.
+- **Colors:** wall `#FFFFFF`, ink `#000000`, quiet `#6B6B6B`, rule `#E4E4E1`, link and focus `#2B3AD6`. The work supplies all other color.
+- **Type:** Satoshi only (400, 500, 700, 900, plus italic), sentence case, on a book scale of 13, 15, 18, 24, 36 and 48–72 px.
+- **Layout:** one grid of all projects at their true proportions, rows justified to a shared height, with filters by section. A museum-style label sits under each image: title, year and role. Case studies carry a small black square, echoing the LMT mark.
+- **Homepage (G1, 21 December 2026):** the wall text (who, what, where, availability, résumé), then the four case studies hung large in two rows on a shared height, then "More work": the other 18 projects as a filterable contact sheet, then contact.
+- **Kept from the previous design:** the image viewer, copy email, page transitions (the image carries into its page) and the all-images wall. Night is an option in the header; light is the default.
+- **Case studies (G2):** each opens with its title and summary beside an at-a-glance label (year, role, scope and the PDFs to open). The key artwork hangs within the page margins at its own proportions, at most 80% of the screen tall, with its label underneath. The body keeps each case's own arrangement. Credits follow, then the next case hangs as an image with its label, its image carrying into its page.
+- **Project pages and Work (G3):** project pages share the case-study opening (title, summary, and an at-a-glance label with year, role and section), then the hung cover and the galleries. The Work page is the full contact sheet of all 22 projects, with case studies marked, filters for every section and the all-images wall. A link to a section (/work/#personal-work) opens with that filter chosen.
+- **Hairline:** every piece of work carries a faint 1 px edge inside the image, so artwork with white or black edges still reads as a piece on the wall in either theme.
+- **About, 404 and sharing (G4):** About hangs the two-frame portrait beside the wall text and an at-a-glance label (based in, availability, résumé, email, profiles), then experience, education, skills and tools, then the shared contact. The 404 keeps the LMT square as the zero, in black. Link-preview cards are white Gallery cards with the stamp, title, year, role and the hung cover.
+- **Sections:** sentence case: Case studies, Freelance work, Professional work, Personal work (previously Misc.).
+- **Motion:** native scrolling. Each piece settles once on arrival, and the grid reflows briefly when a filter changes. No smooth scroll, cursor effects, grain or color wash.
+
 ## Afterhours (revamp, from 26 November 2026)
 
 Yancy chose this direction from three homepage concepts. The approved references are `mockups/afterhours-v2.html` and `mockups/afterhours-v2-case.html`. It replaces the look and feel of the 20 November direction below. The work, text, credits, artwork proportions, flagship order and information architecture stay the same.

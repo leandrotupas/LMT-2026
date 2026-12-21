@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yancy Tupas: Contact sheet concept</title>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="gallery.css" />
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  .hire { display: grid; gap: 1.5rem; padding: clamp(2rem, 7vh, 4.5rem) var(--margin) 2.5rem; }
+  .hire h1 { max-inline-size: 26ch; font-size: var(--t-title); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+  .hire h1 .quiet { font-weight: 400; }
+  .hire p { max-inline-size: 60ch; font-size: var(--t-label); }
+  @media (min-width: 64em) { .hire { grid-template-columns: 7fr 4fr; align-items: end; } }
+
+  .filters { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem var(--margin); background: var(--wall); border-block: 1px solid var(--rule); }
+  .filters button { min-block-size: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); font: 500 var(--t-label) Satoshi, sans-serif; cursor: pointer; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--wall); }
+  .filters button[aria-pressed='true'] .quiet { color: #b5b5b5; }
+
+  /* A contact sheet: every project at its true proportions, rows justified to the same height. */
+  .sheet { display: flex; flex-wrap: wrap; gap: 2.5rem 1.5rem; padding: 2.5rem var(--margin) 0; }
+  .sheet::after { content: ''; flex-grow: 999; }
+  .shot { flex: var(--r) 1 calc(var(--r) * var(--row)); --row: 13rem; max-inline-size: calc(var(--r) * 22rem); }
+  .shot[hidden] { display: none; }
+  .shot a { display: grid; gap: 0.75rem; text-decoration: none; }
+  .shot img { inline-size: 100%; aspect-ratio: var(--r); }
+  .shot .label { font-size: var(--t-small); line-height: 1.45; }
+  .shot .title { font-size: var(--t-label); }
+  .shot a:hover .title { text-decoration: underline; text-underline-offset: 0.2em; }
+  .mark { display: inline-block; inline-size: 0.6em; block-size: 0.6em; margin-inline-end: 0.4em; background: var(--ink); vertical-align: 0.05em; }
+  @media (max-width: 48em) { .shot { --row: 7.5rem; } .sheet { gap: 1.75rem 1rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease); }
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="stamp" href="#top"><img src="img/lmt.png" alt="" width="32" height="32" />Yancy Tupas</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="../../public/portfolio/yancy-tupas-resume.pdf">Résumé <span class="quiet">(PDF)</span></a>
+    <a class="mail" href="mailto:tupas.leandro.lt@gmail.com"><span class="full">tupas.leandro.lt@gmail.com</span><span class="short">Email</span></a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hire" aria-labelledby="name">
+    <h1 id="name">Yancy Tupas <span class="quiet">is a graphic and brand designer in Davao City, Philippines.</span></h1>
+    <p>I’m a brand and graphic designer based in Davao, Philippines. I build identities, shape stories and give everyday communication a clear point of view. <strong>Open to full-time, freelance and contract work. Remote-friendly.</strong> <a class="link" href="../../public/portfolio/yancy-tupas-resume.pdf">Résumé (PDF)</a></p>
+  </section>
+  <div class="filters" role="group" aria-label="Show work by section" id="work"><button type="button" aria-pressed="true" data-filter="all">All work <span class="quiet">22</span></button><button type="button" aria-pressed="false" data-filter="case-studies">Case studies <span class="quiet">4</span></button><button type="button" aria-pressed="false" data-filter="freelance-work">Freelance work <span class="quiet">7</span></button><button type="button" aria-pressed="false" data-filter="professional-work">Professional work <span class="quiet">7</span></button><button type="button" aria-pressed="false" data-filter="misc">Personal work <span class="quiet">4</span></button></div>
+  <ul class="sheet" aria-live="polite"><li class="shot" data-section="case-studies" style="--r:1.7778">
+  <a href="/work/advenient/"><img class="" src="img/advenient-560.webp" srcset="img/advenient-560.webp 560w, img/advenient.webp 1200w" sizes="(max-width: 48em) 50vw, 25vw" width="1600" height="900" alt="The Advenient Playbook" loading="lazy" decoding="async" />
+  <span class="label"><span class="mark" aria-hidden="true"></span><span class="title">Advenient</span>, 2024<span class="visually-hidden">, case study</span><br /><span class="quiet">Lead brand designer</span></span></a>
+</li><li class="shot" data-section="case-studies" style="--r:1.9033">
+  <a href="/work/kota-center-davao/"><img class="" src="img/kota-center-davao-560.webp" srcset="img/kota-center-davao-560.webp 560w, img/kota-center-davao.webp 1200w" sizes="(max-width: 48em) 50vw, 25vw" width="1201" height="631" alt="Recollection event cover template" loading="lazy" decoding="async" />
+  <span class="label"><span class="mark" aria-hidden="true"></span><span class="title">KOTA Center Davao</span>, 2024<span class="visually-hidden">, case study</span><br /><span class="quiet">Identity and social media design</span></span></a>
+</li><li class="shot" data-section="case-studies" style="--r:1.3311">
+  <a href="/work/wunderbar/"><img class="" src="img/wunderbar-560.webp" srcset="img/wunderbar-560.webp 560w, img/wunderbar.webp 595w" sizes="(max-width: 48em) 50vw, 25vw" width="595" height="447" alt="Drinks menu on a clipboard, design mockup" loading="lazy" decoding="async" />
+  <span class="label"><span class="mark" aria-hidden="true"></span><span class="title">Wünderbar</span>, 2025<span class="visually-hidden">, case study</span><br /><span class="quiet">Lead brand identity designer</span></span></a>
+</li><li class="shot" data-section="case-studies" style="--r:1.2780">
+  <a href="/work/yanceyancerevolution/"><img class="" src="img/yanceyancerevolution-560.webp" srcset="img/yanceyancerevolution-560.webp 560w, img/yanceyancerevolution.webp 809w" sizes="(max-width: 48em) 50vw, 25vw" width="809" height="633" alt="Brand kit cover" loading="lazy" decoding="async" />
+  <span class="label"><span class="mark" aria-hidden="true"></span><span class="title">YANCEYANCEREVOLUTION</span>, 2026<span class="visually-hidden">, case study</span><br /><span class="quiet">DJ and identity designer</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:1.7741">
+  <a href="/work/backstage/"><img class="" src="img/backstage-560.webp" srcset="img/backstage-560.webp 560w, img/backstage.webp 958w" sizes="(max-width: 48em) 50vw, 25vw" width="958" height="540" alt="Primary logo lockup" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">BACKSTAGE</span>, 2026<br /><span class="quiet">Logo and wordmark exploration</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:1.5322">
+  <a href="/work/bire/"><img class="" src="img/bire-560.webp" srcset="img/bire-560.webp 560w, img/bire.webp 832w" sizes="(max-width: 48em) 50vw, 25vw" width="832" height="543" alt="Business card concept" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Bire Real Estate</span>, 2025<br /><span class="quiet">Independent identity study</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:0.7081">
+  <a href="/work/cote/"><img class="" src="img/cote-560.webp" srcset="img/cote-560.webp 560w, img/cote.webp 769w" sizes="(max-width: 48em) 50vw, 25vw" width="769" height="1086" alt="Anniversary poster" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">COTE</span>, 2025<br /><span class="quiet">Independent social design study</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:0.9983">
+  <a href="/work/fishwife/"><img class="" src="img/fishwife-560.webp" srcset="img/fishwife-560.webp 560w, img/fishwife.webp 603w" sizes="(max-width: 48em) 50vw, 25vw" width="603" height="604" alt="Smoked salmon social post" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Fishwife</span>, 2025<br /><span class="quiet">Independent social design study</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:1.3333">
+  <a href="/work/ingenuity/"><img class="" src="img/ingenuity-560.webp" srcset="img/ingenuity-560.webp 560w, img/ingenuity.webp 724w" sizes="(max-width: 48em) 50vw, 25vw" width="724" height="543" alt="Outdoor poster concept" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Ingenuity</span>, 2025<br /><span class="quiet">Brand design assessment</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:1.7759">
+  <a href="/work/micah/"><img class="" src="img/micah-560.webp" srcset="img/micah-560.webp 560w, img/micah.webp 824w" sizes="(max-width: 48em) 50vw, 25vw" width="824" height="464" alt="Brand guidelines cover" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Micah Denise Tupas</span>, 2025<br /><span class="quiet">Visual identity and brand guidelines</span></span></a>
+</li><li class="shot" data-section="freelance-work" style="--r:1.7785">
+  <a href="/work/uxph/"><img class="" src="img/uxph-560.webp" srcset="img/uxph-560.webp 560w, img/uxph.webp 578w" sizes="(max-width: 48em) 50vw, 25vw" width="578" height="325" alt="Cebu speaker lineup" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">UXPH Mini 2025 — Roadshow</span>, 2025<br /><span class="quiet">Event communication design</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.9159">
+  <a href="/work/500d/"><img class="" src="img/500d-560.webp" srcset="img/500d-560.webp 560w, img/500d.webp 1200w" sizes="(max-width: 48em) 50vw, 25vw" width="1640" height="856" alt="Work-Friendly Solo Travel cover" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">500D — Selected Social Design</span>, 2026<br /><span class="quiet">Social graphics and production adaptation</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.7568">
+  <a href="/work/beecot/"><img class="" src="img/beecot-560.webp" srcset="img/beecot-560.webp 560w, img/beecot.webp 1156w" sizes="(max-width: 48em) 50vw, 25vw" width="1156" height="658" alt="Construction-site graphic" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Beecot</span>, 2025<br /><span class="quiet">Brand collateral and brochure layout at SUM Digital</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.0000">
+  <a href="/work/burtkadoos/"><img class="" src="img/burtkadoos-560.webp" srcset="img/burtkadoos-560.webp 560w, img/burtkadoos.webp 587w" sizes="(max-width: 48em) 50vw, 25vw" width="587" height="587" alt="Voucher campaign post" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Burtkadoos</span>, 2025<br /><span class="quiet">Campaign and social graphics at SUM Digital</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.4219">
+  <a href="/work/doorless/"><img class="" src="img/doorless-560.webp" srcset="img/doorless-560.webp 560w, img/doorless.webp 910w" sizes="(max-width: 48em) 50vw, 25vw" width="910" height="640" alt="Onboarding playbook spread" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Doorless</span>, 2025<br /><span class="quiet">Editorial design at SUM Digital</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:2.6941">
+  <a href="/work/insifr/"><img class="" src="img/insifr-560.webp" srcset="img/insifr-560.webp 560w, img/insifr.webp 916w" sizes="(max-width: 48em) 50vw, 25vw" width="916" height="340" alt="Coming Soon banner" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Insifr</span>, 2025<br /><span class="quiet">Digital collateral at SUM Digital</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.4185">
+  <a href="/work/move-to-happiness/"><img class="" src="img/move-to-happiness-560.webp" srcset="img/move-to-happiness-560.webp 560w, img/move-to-happiness.webp 1132w" sizes="(max-width: 48em) 50vw, 25vw" width="1132" height="798" alt="Whitepaper opening spread" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Move to Happiness</span>, 2025<br /><span class="quiet">Whitepaper layout at SUM Digital</span></span></a>
+</li><li class="shot" data-section="professional-work" style="--r:1.9148">
+  <a href="/work/pionative/"><img class="" src="img/pionative-560.webp" srcset="img/pionative-560.webp 560w, img/pionative.webp 1011w" sizes="(max-width: 48em) 50vw, 25vw" width="1011" height="528" alt="Kubernetes campaign banner" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Pionative</span>, 2025<br /><span class="quiet">Campaign graphics at SUM Digital</span></span></a>
+</li><li class="shot" data-section="misc" style="--r:2.1739">
+  <a href="/work/japanese-type/"><img class="" src="img/japanese-type-560.webp" srcset="img/japanese-type-560.webp 560w, img/japanese-type.webp 1200w" sizes="(max-width: 48em) 50vw, 25vw" width="1800" height="828" alt="Dimensional lettering study" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Japanese Typography Study</span>, 2026<br /><span class="quiet">Personal lettering study</span></span></a>
+</li><li class="shot" data-section="misc" style="--r:0.7073">
+  <a href="/work/music/"><img class="" src="img/music-560.webp" srcset="img/music-560.webp 560w, img/music.webp 534w" sizes="(max-width: 48em) 50vw, 25vw" width="534" height="755" alt="OMG poster, NewJeans" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Music Posters</span>, 2023–2026<br /><span class="quiet">Personal poster design</span></span></a>
+</li><li class="shot" data-section="misc" style="--r:2.6938">
+  <a href="/work/stickers/"><img class="" src="img/stickers-560.webp" srcset="img/stickers-560.webp 560w, img/stickers.webp 1200w" sizes="(max-width: 48em) 50vw, 25vw" width="1293" height="480" alt="Parang Like lettering" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Sticker Designs</span>, 2026<br /><span class="quiet">Illustration and lettering</span></span></a>
+</li><li class="shot" data-section="misc" style="--r:0.7343">
+  <a href="/work/tramp-stamps/"><img class="" src="img/tramp-stamps-560.webp" srcset="img/tramp-stamps-560.webp 560w, img/tramp-stamps.webp 945w" sizes="(max-width: 48em) 50vw, 25vw" width="945" height="1287" alt="Orange figure stamp" loading="lazy" decoding="async" />
+  <span class="label"><span class="title">Tramp Stamps</span>, 2026<br /><span class="quiet">Personal graphic studies</span></span></a>
+</li></ul>
+</main>
+<footer class="site-foot" id="about">
+  <p class="ask">Open to full-time, freelance and contract work. Remote-friendly.</p>
+  <div class="ways">
+    <a class="link" href="mailto:tupas.leandro.lt@gmail.com">tupas.leandro.lt@gmail.com</a>
+    <a class="link" href="../../public/portfolio/yancy-tupas-resume.pdf">Download résumé (PDF, 2 pages)</a>
+    <a class="link" href="https://www.linkedin.com/in/lmbtupas/">LinkedIn</a><a class="link" href="https://www.behance.net/leandrotupas">Behance</a>
+  </div>
+  <small>© 2026 Yancy Tupas, Davao City, Philippines</small>
+</footer>
+<script>
+  // Each piece settles once as it first comes into view.
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.settle').forEach((el) => io.observe(el));
+</script>
+<script>
+  // Filters show one section at a time; the sheet re-flows with a short transition where supported.
+  const buttons = [...document.querySelectorAll('[data-filter]')];
+  const shots = [...document.querySelectorAll('.shot')];
+  shots.forEach((s, i) => { s.style.viewTransitionName = `shot-${i}`; });
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const apply = () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      shots.forEach((s) => { s.hidden = b.dataset.filter !== 'all' && s.dataset.section !== b.dataset.filter; });
+    };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still) document.startViewTransition(apply); else apply();
+  }));
+</script></body></html>

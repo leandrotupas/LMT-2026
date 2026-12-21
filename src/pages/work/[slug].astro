@@ -1,4 +1,5 @@
 ---
+import CaseOpener from '../../components/CaseOpener.astro';
 import ProjectPlate from '../../components/ProjectPlate.astro';
 import ProjectName from '../../components/ProjectName.astro';
 import WorkFooter from '../../components/WorkFooter.astro';
@@ -34,19 +35,20 @@ function isWall(group: { layout: string; items: { width: number }[] }) {
       <a href="/work/" tabindex="0">Work</a><span aria-hidden="true">/</span><a href={category.href} tabindex="0">{category.title}</a>
     </nav>
 
-    <div class="opening layout-grid">
-      <header class="heading">
+    <!-- The same wall text as a case study: title and summary, then the at-a-glance label. -->
+    <header class="case-header">
+      <div class="heading-block">
         <h1 id="project-heading" class="type-poster"><span data-case-title><ProjectName title={project.title} titleParts={project.titleParts} /></span></h1>
-        <p class="metadata"><span>{project.year}</span><span class="visually-hidden">, </span><span>{project.role}</span></p>
-      </header>
-      <div class="cover">
-        <ProjectPlate art={cover} sizes="(min-width: 90em) 756px, (min-width: 64em) 52vw, calc(100vw - 2rem)" lead />
-      </div>
-      <div class="summary">
-        <p class="prose">{project.description}</p>
+        <p class="introduction type-lead">{project.description}</p>
         {project.credit && <p class="credit type-label">{project.credit}</p>}
       </div>
-    </div>
+      <dl class="glance type-label">
+        <div><dt>Year</dt><dd>{project.year}</dd></div>
+        <div><dt>Role</dt><dd>{project.role}</dd></div>
+        <div><dt>Section</dt><dd><a href={category.href} tabindex="0">{category.title}</a></dd></div>
+      </dl>
+    </header>
+    <CaseOpener plate={cover} sharesCover />
 
     {groups.map((group, i) => (
       <section class="gallery chapter" aria-labelledby={`gallery-${i}`}>
@@ -62,27 +64,8 @@ function isWall(group: { layout: string; items: { width: number }[] }) {
 </BaseLayout>
 
 <style>
-  .opening {
-    align-items: start;
-    row-gap: var(--space-related);
-    padding-block-start: clamp(1rem, 2.8vw, 2.75rem);
-  }
-  .heading { container-type: inline-size; }
-  h1 {
-    font-size: min(clamp(3.5rem, 21cqi, 8.5rem), 24cqi);
-    text-wrap: balance;
-    overflow-wrap: anywhere;
-  }
-  .metadata {
-    margin-block-start: 0.75rem;
-    color: var(--color-secondary);
-    font-size: var(--size-label);
-    line-height: 1.4;
-  }
-  .metadata { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-  .metadata span:first-child { font-variant-numeric: tabular-nums; color: var(--color-ink); font-weight: 600; }
-  .summary { max-inline-size: 46ch; }
   .credit { margin-block-start: 1rem; color: var(--color-secondary); }
+  .gallery h2 { margin-block-end: 0.5rem; font-size: clamp(1.375rem, 2.4vw, 1.875rem); }
   .plates { display: grid; align-items: start; gap: clamp(2rem, 4.5vw, 4rem) var(--grid-gap); margin-block-start: var(--space-related); }
   .plates.spreads { max-inline-size: 62.5rem; margin-inline: auto; }
   /* The poster wall: every poster at one height, the shortest original's, so none is enlarged. On phones the
@@ -100,17 +83,9 @@ function isWall(group: { layout: string; items: { width: number }[] }) {
     .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @container case-page (min-width: 43rem) {
-    .opening { grid-template-rows: auto 1fr; }
-    .heading, .summary { grid-column: 1 / 5; }
-    .heading { grid-row: 1; }
-    .summary { grid-row: 2; }
-    .cover { grid-column: 5 / -1; grid-row: 1 / span 2; }
     .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @container case-page (min-width: 56rem) {
-    .heading { grid-column: 1 / 6; }
-    .summary { grid-column: 1 / 6; max-inline-size: 39ch; }
-    .cover { grid-column: 6 / -1; }
     .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

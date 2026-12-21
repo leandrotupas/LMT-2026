@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yancy Tupas: Monograph concept</title>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="gallery.css" />
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  .title-page { display: grid; gap: 3rem; min-block-size: calc(100svh - 5.5rem); align-content: space-between; padding: clamp(2rem, 8vh, 5rem) var(--margin) 3rem; }
+  .title-page h1 { font-size: var(--t-display); font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; }
+  .title-page h1 span { display: block; font-weight: 400; color: var(--quiet); }
+  .title-page .intro { max-inline-size: 36ch; margin-block-start: 1.5rem; font-size: var(--t-lead); line-height: 1.4; }
+  .title-page .avail { margin-block-start: 1rem; }
+  .contents h2 { margin-block-end: 0.75rem; font-size: var(--t-label); font-weight: 500; color: var(--quiet); }
+  .contents a { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 1rem; overflow-wrap: anywhere; padding-block: 0.6rem; border-block-start: 1px solid var(--rule); text-decoration: none; font-size: var(--t-lead); font-weight: 500; }
+  .contents a:hover span:nth-child(2) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .contents .n { color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .contents .extra a { grid-template-columns: 2rem minmax(0, 1fr); font-size: var(--t-body); }
+  @media (max-width: 48em) { .contents a { font-size: var(--t-body); } }
+  @media (min-width: 64em) { .title-page { grid-template-columns: 7fr 5fr; align-items: end; } }
+
+  /* Each plate takes a page: the piece at its own proportions, the caption set like a book's. */
+  .plate { display: grid; align-content: center; gap: 1.5rem; min-block-size: 100svh; padding: 3rem var(--margin); border-block-start: 1px solid var(--rule); }
+  .plate figure { display: grid; gap: 1.25rem; justify-self: center; inline-size: fit-content; max-inline-size: 100%; }
+  .plate-art img { max-block-size: 70svh; inline-size: auto; max-inline-size: min(100%, 72rem); }
+  .plate-caption { display: grid; gap: 0.25rem; contain: inline-size; font-size: var(--t-label); }
+  .plate-caption h2 { font-size: var(--t-lead); font-weight: 700; }
+  .plate-caption em { font-style: italic; }
+  .plate-caption .link { justify-self: start; margin-block-start: 0.5rem; min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+
+  .book-index { padding: clamp(4rem, 12vh, 8rem) var(--margin) 0; border-block-start: 1px solid var(--rule); }
+  .book-index h2 { font-size: var(--t-title); font-weight: 700; margin-block-end: 2rem; }
+  .book-index .cols { display: grid; gap: 3rem 4rem; }
+  @media (min-width: 64em) { .book-index .cols { grid-template-columns: repeat(3, 1fr); } }
+  .book-index h3 { margin-block-end: 0.5rem; font-size: var(--t-label); font-weight: 500; color: var(--quiet); }
+  .book-index a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; padding-block: 0.75rem; border-block-start: 1px solid var(--rule); text-decoration: none; font-size: var(--t-label); }
+  .book-index img { inline-size: 4rem; block-size: 3rem; object-fit: contain; object-position: left center; }
+  .book-index .title { font-weight: 700; }
+  .book-index a:hover .title { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="stamp" href="#top"><img src="img/lmt.png" alt="" width="32" height="32" />Yancy Tupas</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="../../public/portfolio/yancy-tupas-resume.pdf">Résumé <span class="quiet">(PDF)</span></a>
+    <a class="mail" href="mailto:tupas.leandro.lt@gmail.com"><span class="full">tupas.leandro.lt@gmail.com</span><span class="short">Email</span></a>
+  </nav>
+</header>
+<main id="top">
+  <section class="title-page" aria-labelledby="name">
+    <div>
+      <h1 id="name">Yancy Tupas<span>Graphic and brand designer, 2021 to now</span></h1>
+      <p class="intro">I’m a brand and graphic designer based in Davao, Philippines. I build identities, shape stories and give everyday communication a clear point of view.</p>
+      <p class="avail quiet">Open to full-time, freelance and contract work. Remote-friendly.</p>
+    </div>
+    <nav class="contents" id="work" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol><li><a href="#plate-1"><span class="n">1</span><span>Advenient</span><span class="quiet">2024</span></a></li><li><a href="#plate-2"><span class="n">2</span><span>KOTA Center Davao</span><span class="quiet">2024</span></a></li><li><a href="#plate-3"><span class="n">3</span><span>Wünderbar</span><span class="quiet">2025</span></a></li><li><a href="#plate-4"><span class="n">4</span><span>YANCEYANCEREVOLUTION</span><span class="quiet">2026</span></a></li></ol>
+      <ul class="extra"><li><a href="#index"><span class="n"></span><span>Other work, 18 projects</span></a></li><li><a href="#about"><span class="n"></span><span>Colophon and contact</span></a></li></ul>
+    </nav>
+  </section>
+  <section class="plate" id="plate-1" aria-labelledby="plate-1-title">
+  <figure>
+  <a class="plate-art settle" href="/work/advenient/"><img class="" src="img/advenient.webp" srcset="img/advenient-560.webp 560w, img/advenient.webp 1200w" sizes="(max-width: 48em) 100vw, 70vw" width="1600" height="900" alt="The Advenient Playbook" loading="lazy" decoding="async" /></a>
+  <figcaption class="plate-caption">
+    <p class="quiet">Plate 1</p>
+    <h2 id="plate-1-title">Advenient, 2024</h2>
+    <p>Lead brand designer. <em>The Advenient Playbook</em></p>
+    <a class="link" href="/work/advenient/">Read the case study</a>
+  </figcaption>
+  </figure>
+</section><section class="plate" id="plate-2" aria-labelledby="plate-2-title">
+  <figure>
+  <a class="plate-art settle" href="/work/kota-center-davao/"><img class="" src="img/kota-center-davao.webp" srcset="img/kota-center-davao-560.webp 560w, img/kota-center-davao.webp 1200w" sizes="(max-width: 48em) 100vw, 70vw" width="1201" height="631" alt="Recollection event cover template" loading="lazy" decoding="async" /></a>
+  <figcaption class="plate-caption">
+    <p class="quiet">Plate 2</p>
+    <h2 id="plate-2-title">KOTA Center Davao, 2024</h2>
+    <p>Identity and social media design. <em>Recollection event cover template</em></p>
+    <a class="link" href="/work/kota-center-davao/">Read the case study</a>
+  </figcaption>
+  </figure>
+</section><section class="plate" id="plate-3" aria-labelledby="plate-3-title">
+  <figure>
+  <a class="plate-art settle" href="/work/wunderbar/"><img class="" src="img/wunderbar.webp" srcset="img/wunderbar-560.webp 560w, img/wunderbar.webp 595w" sizes="(max-width: 48em) 100vw, 70vw" width="595" height="447" alt="Drinks menu on a clipboard, design mockup" loading="lazy" decoding="async" /></a>
+  <figcaption class="plate-caption">
+    <p class="quiet">Plate 3</p>
+    <h2 id="plate-3-title">Wünderbar, 2025</h2>
+    <p>Lead brand identity designer. <em>Drinks menu on a clipboard, design mockup</em></p>
+    <a class="link" href="/work/wunderbar/">Read the case study</a>
+  </figcaption>
+  </figure>
+</section><section class="plate" id="plate-4" aria-labelledby="plate-4-title">
+  <figure>
+  <a class="plate-art settle" href="/work/yanceyancerevolution/"><img class="" src="img/yanceyancerevolution.webp" srcset="img/yanceyancerevolution-560.webp 560w, img/yanceyancerevolution.webp 809w" sizes="(max-width: 48em) 100vw, 70vw" width="809" height="633" alt="Brand kit cover" loading="lazy" decoding="async" /></a>
+  <figcaption class="plate-caption">
+    <p class="quiet">Plate 4</p>
+    <h2 id="plate-4-title">YANCEYANCEREVOLUTION, 2026</h2>
+    <p>DJ and identity designer. <em>Brand kit cover</em></p>
+    <a class="link" href="/work/yanceyancerevolution/">Read the case study</a>
+  </figcaption>
+  </figure>
+</section>
+  <section class="book-index" id="index" aria-labelledby="index-title">
+    <h2 id="index-title">Other work</h2>
+    <div class="cols"><section><h3>Freelance work</h3><ul><li><a href="/work/backstage/"><img src="img/backstage-560.webp" width="958" height="540" alt="" loading="lazy" /><span><span class="title">BACKSTAGE</span> <span class="quiet">2026</span><br /><span class="quiet">Logo and wordmark exploration</span></span></a></li><li><a href="/work/bire/"><img src="img/bire-560.webp" width="832" height="543" alt="" loading="lazy" /><span><span class="title">Bire Real Estate</span> <span class="quiet">2025</span><br /><span class="quiet">Independent identity study</span></span></a></li><li><a href="/work/cote/"><img src="img/cote-560.webp" width="769" height="1086" alt="" loading="lazy" /><span><span class="title">COTE</span> <span class="quiet">2025</span><br /><span class="quiet">Independent social design study</span></span></a></li><li><a href="/work/fishwife/"><img src="img/fishwife-560.webp" width="603" height="604" alt="" loading="lazy" /><span><span class="title">Fishwife</span> <span class="quiet">2025</span><br /><span class="quiet">Independent social design study</span></span></a></li><li><a href="/work/ingenuity/"><img src="img/ingenuity-560.webp" width="724" height="543" alt="" loading="lazy" /><span><span class="title">Ingenuity</span> <span class="quiet">2025</span><br /><span class="quiet">Brand design assessment</span></span></a></li><li><a href="/work/micah/"><img src="img/micah-560.webp" width="824" height="464" alt="" loading="lazy" /><span><span class="title">Micah Denise Tupas</span> <span class="quiet">2025</span><br /><span class="quiet">Visual identity and brand guidelines</span></span></a></li><li><a href="/work/uxph/"><img src="img/uxph-560.webp" width="578" height="325" alt="" loading="lazy" /><span><span class="title">UXPH Mini 2025 — Roadshow</span> <span class="quiet">2025</span><br /><span class="quiet">Event communication design</span></span></a></li></ul></section><section><h3>Professional work</h3><ul><li><a href="/work/500d/"><img src="img/500d-560.webp" width="1640" height="856" alt="" loading="lazy" /><span><span class="title">500D — Selected Social Design</span> <span class="quiet">2026</span><br /><span class="quiet">Social graphics and production adaptation</span></span></a></li><li><a href="/work/beecot/"><img src="img/beecot-560.webp" width="1156" height="658" alt="" loading="lazy" /><span><span class="title">Beecot</span> <span class="quiet">2025</span><br /><span class="quiet">Brand collateral and brochure layout at SUM Digital</span></span></a></li><li><a href="/work/burtkadoos/"><img src="img/burtkadoos-560.webp" width="587" height="587" alt="" loading="lazy" /><span><span class="title">Burtkadoos</span> <span class="quiet">2025</span><br /><span class="quiet">Campaign and social graphics at SUM Digital</span></span></a></li><li><a href="/work/doorless/"><img src="img/doorless-560.webp" width="910" height="640" alt="" loading="lazy" /><span><span class="title">Doorless</span> <span class="quiet">2025</span><br /><span class="quiet">Editorial design at SUM Digital</span></span></a></li><li><a href="/work/insifr/"><img src="img/insifr-560.webp" width="916" height="340" alt="" loading="lazy" /><span><span class="title">Insifr</span> <span class="quiet">2025</span><br /><span class="quiet">Digital collateral at SUM Digital</span></span></a></li><li><a href="/work/move-to-happiness/"><img src="img/move-to-happiness-560.webp" width="1132" height="798" alt="" loading="lazy" /><span><span class="title">Move to Happiness</span> <span class="quiet">2025</span><br /><span class="quiet">Whitepaper layout at SUM Digital</span></span></a></li><li><a href="/work/pionative/"><img src="img/pionative-560.webp" width="1011" height="528" alt="" loading="lazy" /><span><span class="title">Pionative</span> <span class="quiet">2025</span><br /><span class="quiet">Campaign graphics at SUM Digital</span></span></a></li></ul></section><section><h3>Personal work</h3><ul><li><a href="/work/japanese-type/"><img src="img/japanese-type-560.webp" width="1800" height="828" alt="" loading="lazy" /><span><span class="title">Japanese Typography Study</span> <span class="quiet">2026</span><br /><span class="quiet">Personal lettering study</span></span></a></li><li><a href="/work/music/"><img src="img/music-560.webp" width="534" height="755" alt="" loading="lazy" /><span><span class="title">Music Posters</span> <span class="quiet">2023–2026</span><br /><span class="quiet">Personal poster design</span></span></a></li><li><a href="/work/stickers/"><img src="img/stickers-560.webp" width="1293" height="480" alt="" loading="lazy" /><span><span class="title">Sticker Designs</span> <span class="quiet">2026</span><br /><span class="quiet">Illustration and lettering</span></span></a></li><li><a href="/work/tramp-stamps/"><img src="img/tramp-stamps-560.webp" width="945" height="1287" alt="" loading="lazy" /><span><span class="title">Tramp Stamps</span> <span class="quiet">2026</span><br /><span class="quiet">Personal graphic studies</span></span></a></li></ul></section></div>
+  </section>
+</main>
+<footer class="site-foot" id="about">
+  <p class="ask">Open to full-time, freelance and contract work. Remote-friendly.</p>
+  <div class="ways">
+    <a class="link" href="mailto:tupas.leandro.lt@gmail.com">tupas.leandro.lt@gmail.com</a>
+    <a class="link" href="../../public/portfolio/yancy-tupas-resume.pdf">Download résumé (PDF, 2 pages)</a>
+    <a class="link" href="https://www.linkedin.com/in/lmbtupas/">LinkedIn</a><a class="link" href="https://www.behance.net/leandrotupas">Behance</a>
+  </div>
+  <small>Set in Satoshi. © 2026 Yancy Tupas, Davao City, Philippines</small>
+</footer>
+<script>
+  // Each piece settles once as it first comes into view.
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.settle').forEach((el) => io.observe(el));
+</script>
+</body></html>

@@ -1,0 +1,157 @@
+---
+import { advenient } from '../data/advenient';
+import { kota } from '../data/kota';
+import artwork from '../data/project-artwork.json';
+import { projects } from '../data/projects';
+import { wunderbar } from '../data/wunderbar';
+import { y2r } from '../data/yanceyancerevolution';
+import { workSections } from '../data/work';
+import ProjectName from './ProjectName.astro';
+
+interface Props {
+  /** The Work page shows every project, case studies included; the homepage shows the rest after its cases. */
+  all?: boolean;
+  heading?: string;
+}
+const { all = false, heading = 'More work' } = Astro.props;
+
+// The contact sheet: projects at their true proportions, rows justified to one height, with filters by section.
+// Without JavaScript the filters are hidden (by CSS) and the whole sheet shows.
+const roles: Record<string, string> = Object.fromEntries([
+  ...projects.map(({ slug, role }) => [slug, role]),
+  ...[advenient, kota, wunderbar, y2r].map(({ slug, role }) => [slug, role]),
+]);
+// Responsive sources: projects have a 240, 480 and full cover; case studies a 240, 480 and largest rendition.
+const sourceSet = (project: { slug: string; thumbnail: string; preview: string; width: number }) => {
+  const gallery = (artwork as Record<string, { coverSet: string }>)[project.slug];
+  if (gallery) return gallery.coverSet;
+  const base = project.thumbnail.replace(/-240\.webp$/, '');
+  return `${base}-240.webp 240w, ${base}-480.webp 480w, ${project.preview} ${project.preview.match(/-(\d+)\.webp$/)?.[1] ?? project.width}w`;
+};
+const sections = workSections.filter(({ id }) => all || id !== 'case-studies');
+const items = sections.flatMap((section) => section.projects.map((project) => ({ ...project, section: section.id })));
+---
+
+<section class="sheet-section" id={all ? undefined : 'more-work'} aria-labelledby="sheet-heading">
+  <div class="sheet-head">
+    <h2 id="sheet-heading" class:list={{ 'visually-hidden': all }}>{heading}</h2>
+    <div class="filters" role="group" aria-label="Show work by section" data-filters>
+      <button type="button" aria-pressed="true" data-filter="all">All <span>{items.length}</span></button>
+      {sections.map(({ id, title, projects: list }) => (
+        <button type="button" aria-pressed="false" data-filter={id}>{title} <span>{list.length}</span></button>
+      ))}
+    </div>
+  </div>
+  <ul class="sheet" role="list" data-sheet>
+    {items.map((project, index) => (
+      <li class="shot" data-section={project.section} style={{ '--r': String(project.width / project.height) }}
+        id={all && items.findIndex(({ section }) => section === project.section) === index ? project.section : undefined}>
+        <a href={project.href} data-case-link data-share-cover>
+          <img src={project.preview} srcset={sourceSet(project)}
+            sizes={`(max-width: 48em) ${Math.round(Math.min(100, 50 * (project.width / project.height)))}vw, ${Math.round(Math.min(40, 14 * (project.width / project.height)))}vw`} width={project.width} height={project.height} alt={project.alt}
+            loading="lazy" decoding="async" />
+          <span class="label">
+            <span>{project.section === 'case-studies' && <span class="mark" aria-hidden="true"></span>}<span class="title" data-case-title><ProjectName title={project.title} /></span>, {project.year}{project.section === 'case-studies' && <span class="visually-hidden">, case study</span>}</span>
+            <span class="quiet">{roles[project.slug]}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="status visually-hidden" role="status" data-sheet-status></p>
+</section>
+
+<style>
+  .sheet-section { padding-inline: max(var(--page-margin), calc((100% - var(--content-width)) / 2)); }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--color-divider);
+  }
+  .sheet-head h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  /* Shown from first paint when scripting is on, so the sheet never shifts; without scripting there is nothing to filter. */
+  @media (scripting: none) { .filters { display: none; } }
+  .filters button {
+    min-block-size: var(--target-size);
+    padding: 0 1rem;
+    border: 1px solid var(--color-divider);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-ink);
+    font: 500 0.9375rem var(--font-sans);
+    cursor: pointer;
+  }
+  .filters button span { color: var(--color-secondary); }
+  .filters button:hover { border-color: var(--color-ink); }
+  .filters button[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .filters button[aria-pressed='true'] span { color: inherit; opacity: 0.7; }
+
+  /* Rows justified to a shared height: each frame grows in proportion to its own shape, so nothing is cropped. */
+  .sheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 1.5rem;
+    margin: 0;
+    padding: 2.5rem 0 0;
+    list-style: none;
+  }
+  .sheet::after { content: ''; flex-grow: 999; }
+  .shot { --row: 13rem; flex: var(--r) 1 calc(var(--r) * var(--row)); max-inline-size: calc(var(--r) * 22rem); }
+  .shot[hidden] { display: none; }
+  .shot a { display: grid; gap: 0.75rem; color: var(--color-ink); text-decoration: none; }
+  .shot img { inline-size: 100%; aspect-ratio: var(--r); }
+  .label { display: grid; font-size: 0.8125rem; line-height: 1.45; }
+  .title { font-size: 0.9375rem; font-weight: 700; }
+  .quiet { color: var(--color-secondary); }
+  .mark { display: inline-block; inline-size: 0.6em; block-size: 0.6em; margin-inline-end: 0.4em; background: var(--color-ink); }
+  .shot a:hover .title { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @media (max-width: 48em) {
+    .shot { --row: 7.5rem; }
+    .sheet { gap: 1.75rem 1rem; }
+  }
+</style>
+
+<script>
+  // Filters show one section at a time; where supported, the sheet re-flows with a short transition.
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const shots = [...document.querySelectorAll<HTMLElement>('[data-sheet] .shot')];
+  const status = document.querySelector<HTMLElement>('[data-sheet-status]');
+  if (group && shots.length) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+    const choose = (button: HTMLButtonElement) => {
+      const apply = () => {
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        let shown = 0;
+        shots.forEach((shot) => {
+          shot.hidden = button.dataset.filter !== 'all' && shot.dataset.section !== button.dataset.filter;
+          if (!shot.hidden) shown++;
+        });
+        if (status) status.textContent = `Showing ${shown} projects.`;
+      };
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || still) { apply(); return; }
+      // Each frame gets its own name only for the length of the reflow, so it never clashes with page transitions.
+      shots.forEach((shot, index) => { shot.style.viewTransitionName = `sheet-${index}`; });
+      document.startViewTransition(apply).finished.finally(() => shots.forEach((shot) => shot.style.removeProperty('view-transition-name')));
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => choose(button)));
+    // A link to a section (/work/#personal-work) opens the sheet with that section chosen.
+    const fromHash = () => {
+      const match = buttons.find((button) => button.dataset.filter === location.hash.slice(1));
+      if (!match) return;
+      const shown = shots.filter((shot) => shot.dataset.section === match.dataset.filter);
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === match)));
+      shots.forEach((shot) => { shot.hidden = !shown.includes(shot); });
+      group.scrollIntoView({ block: 'start' });
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+</script>

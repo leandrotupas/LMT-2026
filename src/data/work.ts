@@ -39,7 +39,7 @@ function artworkSection(id: string, title: string, artworks: (Artwork & { format
 export const workSections: WorkSection[] = [
   {
     id: 'case-studies',
-    title: 'Case Studies',
+    title: 'Case studies',
     projects: flagships.map((project) => {
       const base = `/images/flagships/${project.slug}`;
       return {
@@ -52,7 +52,7 @@ export const workSections: WorkSection[] = [
       };
     }),
   },
-  artworkSection('freelance-work', 'Freelance Work', [
+  artworkSection('freelance-work', 'Freelance work', [
     {
       slug: 'backstage', title: 'BACKSTAGE', year: 2026,
       caption: 'Primary logo lockup',
@@ -96,7 +96,7 @@ export const workSections: WorkSection[] = [
       width: 578, height: 325,
     },
   ]),
-  artworkSection('professional-work', 'Professional Work', [
+  artworkSection('professional-work', 'Professional work', [
     {
       slug: '500d', title: '500D — Selected Social Design', year: 2026,
       caption: 'Work-Friendly Solo Travel cover',
@@ -140,7 +140,7 @@ export const workSections: WorkSection[] = [
       width: 1011, height: 528,
     },
   ]),
-  artworkSection('misc', 'Misc.', [
+  artworkSection('personal-work', 'Personal work', [
     {
       slug: 'japanese-type', title: 'Japanese Typography Study', year: 2026,
       caption: 'Dimensional lettering study',

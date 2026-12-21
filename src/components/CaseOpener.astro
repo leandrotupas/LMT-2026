@@ -6,12 +6,10 @@ import type { GalleryArtwork } from '../data/projects';
 interface Props {
   art?: CaseArtwork;
   plate?: GalleryArtwork;
-  /** The case's own color, shown around artwork that cannot fill the width. */
-  field: string;
   sharesCover?: boolean;
 }
 
-const { art, plate, field, sharesCover = false } = Astro.props;
+const { art, plate, sharesCover = false } = Astro.props;
 if (!art && !plate) throw new Error('CaseOpener needs art or plate');
 const width = art ? art.image.width : plate!.width;
 const height = art ? art.image.height : plate!.height;
@@ -21,14 +19,14 @@ const full = art ? (await getImage({ src: art.image, width, format: 'webp', qual
 const widths = art ? [...[480, 840, 1200].filter((w) => w < width * 0.9), width] : [];
 ---
 
-<!-- The key artwork opens the case across the full width at its own proportions: never cropped, never tinted. -->
-<figure class="case-opener" data-case-opener style={{ '--field': field, '--ratio': String(width / height) }}>
+<!-- The key artwork, hung within the page margins at its own proportions, with its label underneath. -->
+<figure class="case-opener" data-case-opener style={{ '--ratio': String(width / height), '--art-width': `${width}px` }}>
   <a class="opener-link" href={full} type="image/webp" data-artwork data-caption={caption} data-alt={alt} aria-label={`View ${caption} in detail`}>
     {art ? (
-      <Image src={art.image} alt={alt} widths={widths} sizes="100vw" format="webp" quality={90}
+      <Image src={art.image} alt={alt} widths={widths} sizes="(min-width: 82rem) 82rem, calc(100vw - 2rem)" format="webp" quality={90}
         loading="eager" fetchpriority="high" decoding="async" data-case-cover={sharesCover || undefined} />
     ) : (
-      <img src={plate!.src} srcset={plate!.srcset} sizes="100vw" width={width} height={height} alt={alt}
+      <img src={plate!.src} srcset={plate!.srcset} sizes="(min-width: 82rem) 82rem, calc(100vw - 2rem)" width={width} height={height} alt={alt}
         loading="eager" fetchpriority="high" decoding="async" data-case-cover={sharesCover || undefined} />
     )}
   </a>
@@ -36,46 +34,13 @@ const widths = art ? [...[480, 840, 1200].filter((w) => w < width * 0.9), width]
 </figure>
 
 <style>
-  .case-opener {
-    --caption-band: 2.75rem;
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 0;
-    margin: 0;
-    background: var(--color-paper);
-  }
-
+  .case-opener { margin-block: clamp(2rem, 5vh, 3.5rem) 0; }
+  /* As wide as the page allows and no wider than the file, but never taller than most of the screen. */
   .opener-link {
-    position: relative;
     display: block;
-    /* Sized from the frame's own width, not 100vw: a desktop scrollbar would otherwise leave slivers of field
-       above and below artwork that should fill the frame. */
-    inline-size: 100%;
-    aspect-ratio: var(--ratio);
-    max-block-size: calc(100svh - var(--caption-band));
-    min-block-size: 18rem;
-    overflow: hidden;
-    background: var(--field);
+    inline-size: min(100%, var(--art-width), calc(80svh * var(--ratio)));
     cursor: zoom-in;
   }
-
-  /* Pinned to the frame and contained: artwork that cannot fill the width sits whole on its field. */
-  .opener-link :global(img) {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
-    transform-origin: 50% 30%;
-  }
-
-  .opener-link:focus-visible { outline-offset: calc(-1 * var(--focus-width) - 2px); }
-
-  figcaption {
-    display: flex;
-    align-items: center;
-    min-block-size: var(--caption-band);
-    padding-inline: var(--page-margin);
-    color: var(--color-secondary);
-  }
+  .opener-link :global(img) { inline-size: 100%; block-size: auto; aspect-ratio: var(--ratio); }
+  figcaption { margin-block-start: 0.75rem; color: var(--color-secondary); }
 </style>

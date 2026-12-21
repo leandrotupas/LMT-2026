@@ -1,8 +1,8 @@
 ---
-import displayFont from '../assets/fonts/bricolage-grotesque-wdth-latin.woff2?url';
+import bodyFont from '../assets/fonts/satoshi-400.woff2?url';
+import boldFont from '../assets/fonts/satoshi-700.woff2?url';
 import { profile } from '../data/profile';
 import ArtworkViewer from '../components/ArtworkViewer.astro';
-import CursorBadge from '../components/CursorBadge.astro';
 import HomeContact from '../components/HomeContact.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/global.css';
@@ -12,8 +12,6 @@ interface Props {
   title: string;
   description: string;
   artworkViewer?: boolean;
-  /** The page opens with full-bleed artwork under the header. */
-  bleed?: boolean;
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
   share?: { slug: string; alt: string };
@@ -23,7 +21,7 @@ interface Props {
   work?: { name: string; year: string | number; description: string; trail: { name: string; href: string }[] };
 }
 
-const { title, description, artworkViewer = false, bleed = false, noindex = false, share, contact = true, work } = Astro.props;
+const { title, description, artworkViewer = false, noindex = false, share, contact = true, work } = Astro.props;
 const sharePath = `/images/share/${share?.slug ?? 'portfolio'}.jpg`;
 const shareAlt = share?.alt ?? `${profile.name} with the Advenient playbook, KOTA event cover and Wünderbar business cards.`;
 const canonical = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -70,7 +68,7 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@grap
     <meta name="description" content={description} />
     {!canonical && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#0b0712" />
+    <meta name="theme-color" content="#ffffff" />
     <!-- Google Search Console ownership (URL-prefix property for https://lmt-2026.vercel.app/). -->
     <meta name="google-site-verification" content="oLckE_xkTiTDaZGsJv6aFvkPa9wFur2vHBlbaOzvCDw" />
     <meta property="og:type" content={share ? 'article' : 'website'} />
@@ -88,7 +86,8 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@grap
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={boldFont} crossorigin="anonymous" />
     <style is:inline>
       /* Make the navigation preference available on a first visit, before external CSS loads. */
       @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
@@ -98,8 +97,8 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@grap
     <script type="application/ld+json" set:html={structuredData} />
     <slot name="head" />
     <script is:inline>
-      // Apply a saved day-mode choice before first paint, so the page never flashes the other theme.
-      try { if (localStorage.getItem('yancy:theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch { /* Night is the default. */ }
+      // Apply a saved night choice before first paint, so the page never flashes the other theme.
+      try { if (localStorage.getItem('yancy:gallery-theme') === 'night') document.documentElement.dataset.theme = 'night'; } catch { /* Light is the default. */ }
     </script>
     <script is:inline>
       // Carry the activating input across an ordinary full-page link, including in browsers without page transitions.
@@ -169,14 +168,13 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@grap
       });
     </script>
   </head>
-  <body class:list={{ 'is-home': Astro.url.pathname === '/', 'is-bleed': bleed }}>
+  <body class:list={{ 'is-home': Astro.url.pathname === '/' }}>
     <SiteHeader />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     {contact && <footer><HomeContact compact /></footer>}
     {artworkViewer && <ArtworkViewer />}
-    <CursorBadge />
     <!-- Prefetch is for pages only. Links to files (full-size artwork, PDFs) load when opened, not on hover.
          Inline, so it runs before the deferred prefetch script attaches its listeners. -->
     <script is:inline>

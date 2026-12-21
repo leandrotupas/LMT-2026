@@ -14,7 +14,7 @@ const studies = await Promise.all(wunderbarStudies.map(async (study) => {
 ---
 
 <CaseLayout project={wunderbar} subject="Identity and menus">
-  <CaseOpener slot="opener" art={art.clipboard} field={wunderbar.identityColor} />
+  <CaseOpener slot="opener" art={art.clipboard} />
   <section class="opening layout-grid" aria-label="Wünderbar’s menu and wordmark">
     <div class="identity-note">
       <CaseFigure art={art.wordmark} sizes="(min-width: 90em) 533px, (min-width: 64em) 40vw, calc(100vw - 2rem)" loading="eager" />

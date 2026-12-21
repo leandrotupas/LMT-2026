@@ -58,7 +58,7 @@ if (!('onpagereveal' in window) && root.dataset.input === 'pointer' && !reduced.
 if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
   const targets = document.querySelectorAll<HTMLElement>(
     '.chapter h2, .group-heading, .section-heading, .destination-heading, .case-page .chapter figure, ' +
-    '.folio .summary, [data-reveal], .contact, .case-footer'
+    '.contact, .case-footer'
   );
   const observer = new IntersectionObserver((entries) => {
     const easing = getComputedStyle(root).getPropertyValue('--ease-settle').trim() || 'ease-out';

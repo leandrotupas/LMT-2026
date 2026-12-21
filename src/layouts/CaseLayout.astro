@@ -16,28 +16,35 @@ const { project, subject = 'Brand identity' } = Astro.props;
 const entry = workEntries.find(({ slug }) => slug === project.slug);
 if (!entry) throw new Error(`Missing Work index entry for ${project.slug}`);
 const { title, titleParts, year, category, next } = entry;
-const washColor = flagships.find(({ slug }) => slug === project.slug)?.identityColor;
+const scope = flagships.find(({ slug }) => slug === project.slug)?.discipline;
 ---
 
 <BaseLayout title={`${title} · ${subject} · ${profile.name}`} description={project.introduction}
-  share={{ slug: entry.slug, alt: `${title}. ${entry.alt}` }} artworkViewer bleed
+  share={{ slug: entry.slug, alt: `${title}. ${entry.alt}` }} artworkViewer
   work={{ name: title, year, description: project.introduction,
     trail: [{ name: 'Work', href: '/work/' }, { name: category.title, href: category.href }, { name: title, href: entry.href }] }}>
-  <slot name="opener" />
-  <div class="case-sheet" style={washColor ? { '--wash-color': washColor } : undefined}>
   <article class="case-page container" aria-labelledby="case-heading" data-project={project.slug}>
     <nav class="breadcrumb type-label" aria-label="Breadcrumb">
       <a href="/work/" tabindex="0">Work</a><span aria-hidden="true">/</span><a href={category.href} tabindex="0">{category.title}</a>
     </nav>
 
-    <header class="case-header layout-grid">
+    <!-- The wall text for the case: the title and summary, then an at-a-glance label for a hiring team. -->
+    <header class="case-header">
       <div class="heading-block">
         <h1 id="case-heading" class="type-poster"><span data-case-title><ProjectName {title} {titleParts} /></span></h1>
-        <p class="case-meta"><time datetime={String(year)}>{year}</time><span class="visually-hidden">, </span><span>{project.role}</span></p>
+        <p class="introduction type-lead">{project.introduction}</p>
       </div>
-      <p class="introduction type-lead">{project.introduction}</p>
+      <dl class="glance type-label">
+        <div><dt>Year</dt><dd><time datetime={String(year)}>{year}</time></dd></div>
+        <div><dt>Role</dt><dd>{project.role}</dd></div>
+        {scope && <div><dt>Scope</dt><dd>{scope}</dd></div>}
+        <div><dt>Files</dt><dd>{project.documents.map(({ label, href, pages }) => (
+          <a href={href} type="application/pdf" tabindex="0">{label} <span>(PDF, {pages} pages)</span></a>
+        ))}</dd></div>
+      </dl>
     </header>
 
+    <slot name="opener" />
     <slot />
 
     <section class="credits chapter layout-grid" aria-labelledby="credits">
@@ -57,35 +64,4 @@ const washColor = flagships.find(({ slug }) => slug === project.slug)?.identityC
 
     <WorkFooter {category} {next} nextLabel={next.format === 'case' ? 'Next case study' : 'Next project'} />
   </article>
-  </div>
 </BaseLayout>
-
-<script>
-  import { easeOut, gsap } from '../scripts/smooth';
-
-  const opener = document.querySelector<HTMLElement>('[data-case-opener]');
-  const sheet = document.querySelector<HTMLElement>('.case-sheet');
-  if (opener && sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const image = opener.querySelector('img');
-    // The artwork settles once on arrival, then recedes slightly as the page rises over it. It is never faded or tinted.
-    gsap.from(image, { scale: 1.04, duration: 1.4, ease: easeOut });
-    gsap.from('#case-heading', { yPercent: 30, opacity: 0, duration: 1.1, ease: easeOut, delay: 0.15 });
-    gsap.to(image, { scale: 0.94, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top top', scrub: true } });
-  }
-
-  // Each case is its own room: as the page rises over the opener, the night takes on a little of the case's color.
-  if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.fromTo(sheet, { '--wash': 0 }, { '--wash': 1, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top 70%', end: 'top top', scrub: true } });
-
-    // Depth: on wide screens, larger artwork drifts against the text at two gentle speeds as the page scrolls.
-    // Small marks and the header stay put; nothing is cropped, faded or scaled.
-    if (matchMedia('(min-width: 64em)').matches) {
-      sheet.querySelectorAll<HTMLElement>('.case-page figure').forEach((figure, index) => {
-        if (figure.closest('.case-header') || figure.offsetWidth < 280) return;
-        const reach = index % 2 ? 18 : 36;
-        // The drift moves the figure's contents, so it composes with the one-time reveal on the figure itself.
-        gsap.fromTo([...figure.children], { y: reach }, { y: -reach, ease: 'none', scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
-    }
-  }
-</script>

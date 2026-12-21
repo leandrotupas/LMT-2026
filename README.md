@@ -43,7 +43,7 @@ npm.cmd run preview
 | `src/data/work.ts`, `src/scripts/work-index.ts` | The public project register, artwork captions, category tracking and desktop preview |
 | `src/pages/work/[slug].astro`, `src/data/projects.ts`, `src/data/project-artwork.json` | The 18 gallery projects, including text, credits and responsive image selections |
 | `src/components/ArtworkViewer.astro`, `src/scripts/artwork-viewer.ts` | Full-screen artwork viewer with captions, original image links and keyboard navigation |
-| `src/scripts/smooth.ts`, `src/scripts/motion.ts` | Lenis wheel smoothing with GSAP and ScrollTrigger; same-page links that move focus; artwork entrances |
+| `src/scripts/smooth.ts`, `src/scripts/motion.ts` | Native scrolling helpers; same-page links that move focus; artwork entrances |
 | `src/assets/fonts/`, `src/assets/lmt-initials*.png` | Self-hosted WOFF2 fonts and approved initials |
 | `public/images/flagships/`, `public/portfolio/` | Responsive flagship artwork, the résumé, three portfolio excerpts and the Advenient and YANCEYANCEREVOLUTION brand guides |
 | `public/images/work/`, `public/images/projects/` | Index thumbnails, project covers, complete gallery images and responsive sizes |
@@ -51,9 +51,8 @@ npm.cmd run preview
 | `public/favicon.ico`, `public/*icon*.png`, `public/site.webmanifest` | Browser-tab icon (the LMT square), home-screen and app icons on night, and the web app manifest |
 | `src/components/CursorBadge.astro` | The "View" badge beside the pointer over Work rows and next panels |
 | `src/pages/404.astro` | The not-found page: the LMT square as the zero, links back to the work, kept out of search |
-| `public/licenses/` | The copyright and SIL Open Font License notices distributed with the fonts |
 
-Bricolage Grotesque supplies the display and label weights. DM Sans Regular is the body face for the biography, project introductions and case-study copy. Its Latin WOFF2 is served locally. The 192 px favicon and 408 px signature image come from Yancy’s confirmed square master. [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) · [DM Sans](https://fonts.google.com/specimen/DM+Sans) · [DM Sans license](public/licenses/dm-sans-OFL.txt) · [Original initials](https://drive.google.com/file/d/1DOqXnEnIsjpNqMa0A1FxIClYQeal0LoL/view)
+Satoshi (400, 500, 700, 900 and italic) is the only typeface, supplied by Yancy from Fontshare and served locally as Latin WOFF2 files from `src/assets/fonts/`. The 192 px favicon and 408 px signature image come from Yancy’s confirmed square master. [Satoshi on Fontshare](https://www.fontshare.com/fonts/satoshi) · [Original initials](https://drive.google.com/file/d/1DOqXnEnIsjpNqMa0A1FxIClYQeal0LoL/view)
 
 The editorial grid has four columns by default, eight when the space between the page margins reaches 32 rem and twelve at 56 rem. Most case studies place art and text side by side from 43 rem. These thresholds follow the reader’s text size. At smaller sizes the composition changes with the work. For example, KOTA’s opening brief spans the page above its portrait Story on narrow phones. The content width caps at 1,312 px at the default text size.
 

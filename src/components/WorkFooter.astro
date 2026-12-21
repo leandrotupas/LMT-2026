@@ -1,33 +1,23 @@
 ---
-import initials from '../assets/lmt-initials.png';
-import { flagships } from '../data/flagships';
 import ProjectName from './ProjectName.astro';
 
 interface Props {
   category: { title: string; href: string };
-  next: { title: string; href: string; slug?: string; titleParts?: string[] };
+  next: { title: string; href: string; titleParts?: string[]; year: number | string; preview: string; width: number; height: number };
   nextLabel?: string;
 }
 const { category, next, nextLabel = 'Next project' } = Astro.props;
-
-// The next case arrives in its own color with ink that passes AA; other work uses the kit purple.
-const flagship = flagships.find(({ href }) => href === next.href);
-const panel = flagship?.identityColor ?? 'var(--color-accent)';
-const panelInk = flagship?.identityInk ?? '#fff';
-
 ---
 
+<!-- The next piece hangs at the end of the page with its label, and its image carries into its page. -->
 <nav class="case-footer" aria-label="Explore other work">
-  <a class="next is-panel" href={next.href} tabindex="0" data-case-link style={{ '--panel': panel, '--panel-ink': panelInk }}>
-    <span class="type-label">{nextLabel}</span>
-    <span class="panel-mark" aria-hidden="true" style={{ '--mark': `url(${initials.src})` }}></span>
-    <span data-case-title data-stretch data-stretch-avoid=".panel-mark"><ProjectName title={next.title} titleParts={next.titleParts} /></span>
+  <a class="next" href={next.href} tabindex="0" data-case-link data-share-cover style={{ '--r': String(next.width / next.height) }}>
+    <span class="next-text">
+      <span class="quiet type-label">{nextLabel}</span>
+      <span class="next-title" data-case-title><ProjectName title={next.title} titleParts={next.titleParts} /></span>
+      <span class="quiet type-label">{next.year}</span>
+    </span>
+    <img src={next.preview} width={next.width} height={next.height} alt="" loading="lazy" decoding="async" />
   </a>
-  <a class="back type-label" href={category.href} tabindex="0">Back to {category.title}</a>
+  <a class="back type-label" href={category.href} tabindex="0">Back to {category.title.toLowerCase()}</a>
 </nav>
-
-<script>
-  import { fitStretch } from '../scripts/stretch';
-
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) fitStretch(document.querySelector('.case-footer') ?? document);
-</script>

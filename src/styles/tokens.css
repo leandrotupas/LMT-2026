@@ -1,22 +1,20 @@
-/* Afterhours palette, drawn from the YANCEYANCEREVOLUTION kit (#FFFFFF, #670DA8, #E7FA60).
-   The role names are unchanged, so every page inherits the night ground. */
+/* Gallery: white walls, black type and one ultramarine for links and focus. The work supplies every other color.
+   The role names are unchanged, so every page inherits the light wall. */
 :root {
-  --color-paper: #0b0712;
-  /* A faint film grain on the night (and day) background. It sits behind content, never over the work. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
-  --color-surface: #160e20;
-  --color-ink: #f4f1ec;
-  --color-secondary: #a69eb2;
-  --color-link: #e7fa60;
-  --color-accent: #670da8;
-  --color-on-accent: #e7fa60;
-  --color-divider: #2f2838;
-  --header-clearance: 5rem;
+  --color-paper: #ffffff;
+  --color-surface: #f4f4f2;
+  --color-ink: #000000;
+  --color-secondary: #6b6b6b;
+  --color-link: #2b3ad6;
+  --color-accent: #000000;
+  --color-on-accent: #ffffff;
+  --color-divider: #e4e4e1;
+  --header-clearance: 1.5rem;
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-sans: 'Bricolage Grotesque', Arial, sans-serif;
-  --font-reading: 'DM Sans', Arial, sans-serif;
+  --font-sans: Satoshi, Arial, sans-serif;
+  --font-reading: Satoshi, Arial, sans-serif;
   --size-display: clamp(3.5rem, 1rem + 12.5vw, 4.75rem);
   --size-title: clamp(3rem, 1.5rem + 8vw, 4.75rem);
   --size-heading: clamp(1.3125rem, 1rem + 2vw, 2rem);
@@ -81,13 +79,14 @@
   }
 }
 
-/* Day mode: a per-visitor choice; Afterhours (night) stays the default. Links and focus move to the kit
-   purple, because yellow-green fails contrast on a light ground. */
-:root[data-theme='day'] {
-  --color-paper: #f4f1ec;
-  --color-surface: #e9e4da;
-  --color-ink: #0b0712;
-  --color-secondary: #5b5466;
-  --color-link: #670da8;
-  --color-divider: #d6cfc4;
+/* Night: a per-visitor choice; the light wall stays the default. The gallery with the lights down. */
+:root[data-theme='night'] {
+  --color-paper: #121212;
+  --color-surface: #1c1c1c;
+  --color-ink: #f2f2f0;
+  --color-secondary: #a3a3a3;
+  --color-link: #9aa4ff;
+  --color-accent: #f2f2f0;
+  --color-on-accent: #121212;
+  --color-divider: #2c2c2c;
 }

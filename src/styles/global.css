@@ -1,19 +1,42 @@
 @import './tokens.css';
 
 @font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('../assets/fonts/bricolage-grotesque-wdth-latin.woff2') format('woff2');
+  font-family: Satoshi;
+  src: url('../assets/fonts/satoshi-400.woff2') format('woff2');
   font-style: normal;
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/dm-sans-regular-latin.woff2') format('woff2');
-  font-style: normal;
+  font-family: Satoshi;
+  src: url('../assets/fonts/satoshi-400i.woff2') format('woff2');
+  font-style: italic;
   font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('../assets/fonts/satoshi-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('../assets/fonts/satoshi-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('../assets/fonts/satoshi-900.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
   font-display: swap;
 }
 
@@ -22,24 +45,23 @@
 }
 
 html {
-  background: var(--color-paper) var(--grain);
+  background: var(--color-paper);
   color: var(--color-ink);
-  color-scheme: dark;
+  color-scheme: light;
   transition: background-color 250ms var(--ease-out-strong), color 250ms var(--ease-out-strong);
   scroll-behavior: auto;
   scroll-padding-top: var(--header-clearance);
-  scrollbar-color: var(--color-accent) var(--color-paper);
   scrollbar-gutter: stable;
 }
 
 html:has(.art-viewer[open], .canvas[open]) { overflow: hidden; }
-html[data-theme='day'] { color-scheme: light; }
+html[data-theme='night'] { color-scheme: dark; }
 
 body {
   margin: 0;
   font-family: var(--font-reading);
   font-size: var(--size-body);
-  font-optical-sizing: auto;
+  font-feature-settings: 'kern', 'liga';
   line-height: 1.55;
 }
 
@@ -52,14 +74,14 @@ body {
 }
 
 :where(h1, h2, h3) {
-  font-weight: 600;
+  font-weight: 700;
   overflow-wrap: break-word;
 }
 
 h1 {
   font-size: var(--size-title);
-  line-height: 1;
-  letter-spacing: -0.016em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -73,8 +95,15 @@ img, video {
   block-size: auto;
 }
 
+/* A hairline edge on every piece of work, so artwork with white or black edges still reads as a piece on the
+   wall in either theme. It sits inside the image, so sizes are unchanged. */
+main img, .canvas img {
+  outline: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+  outline-offset: -1px;
+}
+
 a {
-  color: var(--color-ink);
+  color: var(--color-link);
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-decoration-line: underline;
   text-decoration-thickness: 0.07em;
@@ -123,15 +152,12 @@ a[data-hover-label]::after { content: attr(data-hover-label); }
   color: var(--color-paper);
 }
 
-/* Afterhours display voice: Bricolage at its condensed width, set in capitals. */
+/* Display voice: Satoshi Bold in sentence case. Names keep their own capitals. */
 .type-poster {
   font-family: var(--font-sans);
-  font-weight: 800;
-  font-stretch: 75%;
-  font-variation-settings: 'opsz' 96;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.84;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
 
 .visually-hidden {
@@ -184,10 +210,6 @@ a[data-hover-label]::after { content: attr(data-hover-label); }
   color: var(--color-secondary);
 }
 
-/* The header floats over the page; the homepage hero runs beneath it on purpose. */
-body:not(.is-home, .is-bleed) > main {
-  padding-block-start: var(--header-clearance);
-}
 
 #main-content:focus { outline: none; }
 
@@ -204,8 +226,7 @@ body:not(.is-home, .is-bleed) > main {
 
 .type-display {
   font-size: var(--size-display);
-  font-weight: 600;
-  font-variation-settings: 'opsz' 96;
+  font-weight: 700;
   line-height: 0.96;
   letter-spacing: var(--display-tracking);
 }
@@ -214,7 +235,6 @@ body:not(.is-home, .is-bleed) > main {
   font-family: var(--font-sans);
   font-size: var(--size-label);
   font-weight: 500;
-  font-variation-settings: 'opsz' 14;
   line-height: 1.4;
 }
 
