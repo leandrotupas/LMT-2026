@@ -19,7 +19,10 @@
 - Removed GSAP, Lenis, the cursor badge, the hero trail, the band, the stretch script, the old Work index script and the Bricolage, DM Sans and Spectral fonts with their licence files.
 - Link-preview cards (`public/images/share/`) are regenerated in the Gallery style with `mockups/redesign/share-cards.js`.
 
+## Confirmed
+
+- Satoshi: on 21 December 2026 Yancy confirmed the files came from Fontshare and that Yancy holds the licence.
+
 ## Open
 
-- Satoshi arrived without a licence file. Fontshare distributes it free for web use; Yancy should confirm the copy came from Fontshare.
 - A YANCEYANCEREVOLUTION sound moment still waits for an audio clip.

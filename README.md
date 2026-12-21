@@ -52,7 +52,7 @@ npm.cmd run preview
 | `src/components/CursorBadge.astro` | The "View" badge beside the pointer over Work rows and next panels |
 | `src/pages/404.astro` | The not-found page: the LMT square as the zero, links back to the work, kept out of search |
 
-Satoshi (400, 500, 700, 900 and italic) is the only typeface, supplied by Yancy from Fontshare and served locally as Latin WOFF2 files from `src/assets/fonts/`. The 192 px favicon and 408 px signature image come from Yancy’s confirmed square master. [Satoshi on Fontshare](https://www.fontshare.com/fonts/satoshi) · [Original initials](https://drive.google.com/file/d/1DOqXnEnIsjpNqMa0A1FxIClYQeal0LoL/view)
+Satoshi (400, 500, 700, 900 and italic) is the only typeface, supplied by Yancy from Fontshare under Yancy’s Fontshare licence and served locally as Latin WOFF2 files from `src/assets/fonts/`. The 192 px favicon and 408 px signature image come from Yancy’s confirmed square master. [Satoshi on Fontshare](https://www.fontshare.com/fonts/satoshi) · [Original initials](https://drive.google.com/file/d/1DOqXnEnIsjpNqMa0A1FxIClYQeal0LoL/view)
 
 The editorial grid has four columns by default, eight when the space between the page margins reaches 32 rem and twelve at 56 rem. Most case studies place art and text side by side from 43 rem. These thresholds follow the reader’s text size. At smaller sizes the composition changes with the work. For example, KOTA’s opening brief spans the page above its portrait Story on narrow phones. The content width caps at 1,312 px at the default text size.
 
