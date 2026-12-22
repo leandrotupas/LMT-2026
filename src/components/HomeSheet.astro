@@ -46,7 +46,7 @@ const items = sections.flatMap((section) => section.projects.map((project) => ({
     {items.map((project, index) => (
       <li class="shot" data-section={project.section} style={{ '--r': String(project.width / project.height) }}
         id={all && items.findIndex(({ section }) => section === project.section) === index ? project.section : undefined}>
-        <a href={project.href} data-case-link data-share-cover>
+        <a href={project.href} data-case-link data-share-cover={project.sharesCover || undefined}>
           <img src={project.preview} srcset={sourceSet(project)}
             sizes={`(max-width: 48em) ${Math.round(Math.min(100, 50 * (project.width / project.height)))}vw, ${Math.round(Math.min(40, 14 * (project.width / project.height)))}vw`} width={project.width} height={project.height} alt={project.alt}
             loading="lazy" decoding="async" />

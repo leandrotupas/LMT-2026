@@ -3,7 +3,7 @@ import ProjectName from './ProjectName.astro';
 
 interface Props {
   category: { title: string; href: string };
-  next: { title: string; href: string; titleParts?: string[]; year: number | string; preview: string; width: number; height: number };
+  next: { title: string; href: string; titleParts?: string[]; year: number | string; preview: string; width: number; height: number; sharesCover?: boolean };
   nextLabel?: string;
 }
 const { category, next, nextLabel = 'Next project' } = Astro.props;
@@ -11,7 +11,7 @@ const { category, next, nextLabel = 'Next project' } = Astro.props;
 
 <!-- The next piece hangs at the end of the page with its label, and its image carries into its page. -->
 <nav class="case-footer" aria-label="Explore other work">
-  <a class="next" href={next.href} tabindex="0" data-case-link data-share-cover style={{ '--r': String(next.width / next.height) }}>
+  <a class="next" href={next.href} tabindex="0" data-case-link data-share-cover={next.sharesCover || undefined} style={{ '--r': String(next.width / next.height) }}>
     <span class="next-text">
       <span class="quiet type-label">{nextLabel}</span>
       <span class="next-title" data-case-title><ProjectName title={next.title} titleParts={next.titleParts} /></span>

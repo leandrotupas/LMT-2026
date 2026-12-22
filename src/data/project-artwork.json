@@ -35,7 +35,7 @@
     ]
   },
   "bire": {
-    "coverSet": "/images/work/bire-thumb.webp 240w, /images/projects/bire/cover-480.webp 480w, /images/work/bire.webp 832w",
+    "coverSet": "/images/work/bire-thumb.webp 240w, /images/projects/bire/index-480.webp 480w, /images/work/bire.webp 832w",
     "groups": [
       {
         "title": "Presentation and social concepts",
@@ -165,24 +165,144 @@
     "coverSet": "/images/work/ingenuity-thumb.webp 240w, /images/projects/ingenuity/cover-480.webp 480w, /images/work/ingenuity.webp 724w",
     "groups": [
       {
-        "title": "Identity proposal",
+        "title": "The assessment",
         "layout": "pairs",
         "items": [
           {
-            "src": "/images/projects/ingenuity/identity-board.webp",
-            "width": 965,
-            "height": 543,
-            "srcset": "/images/projects/ingenuity/identity-board-480.webp 480w, /images/projects/ingenuity/identity-board.webp 965w",
-            "caption": "Palette, typography and mark",
-            "alt": "An orange, black and white board pairs Satoshi lettering with a geometric identity mark."
+            "src": "/images/projects/ingenuity/assessment-cover.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/assessment-cover-480.webp 480w, /images/projects/ingenuity/assessment-cover-900.webp 900w, /images/projects/ingenuity/assessment-cover.webp 1920w",
+            "caption": "Design assessment cover",
+            "alt": "Ingenuity Design Assessment, Version 1.0, set large in black on white."
           },
           {
-            "src": "/images/projects/ingenuity/cards.webp",
-            "width": 724,
-            "height": 543,
-            "srcset": "/images/projects/ingenuity/cards-480.webp 480w, /images/projects/ingenuity/cards.webp 724w",
-            "caption": "Stationery concept",
-            "alt": "Orange and white Ingenuity business cards carry the proposed geometric mark."
+            "src": "/images/projects/ingenuity/brand-story.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/brand-story-480.webp 480w, /images/projects/ingenuity/brand-story-900.webp 900w, /images/projects/ingenuity/brand-story.webp 1920w",
+            "caption": "The brand story",
+            "alt": "A page titled The Brand Story describing Ingenuity as a premium software partner."
+          },
+          {
+            "src": "/images/projects/ingenuity/purpose.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/purpose-480.webp 480w, /images/projects/ingenuity/purpose-900.webp 900w, /images/projects/ingenuity/purpose.webp 1920w",
+            "caption": "What this document is for",
+            "alt": "A page explaining the purpose of the design assessment."
+          }
+        ]
+      },
+      {
+        "title": "Identity",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/ingenuity/primary-logo.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/primary-logo-480.webp 480w, /images/projects/ingenuity/primary-logo-900.webp 900w, /images/projects/ingenuity/primary-logo.webp 1920w",
+            "caption": "Primary logo",
+            "alt": "The hexagonal 8 symbol above the Ingenuity wordmark, with notes on its meaning."
+          },
+          {
+            "src": "/images/projects/ingenuity/additional-assets.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/additional-assets-480.webp 480w, /images/projects/ingenuity/additional-assets-900.webp 900w, /images/projects/ingenuity/additional-assets.webp 1920w",
+            "caption": "Additional assets",
+            "alt": "The symbol opened into two linked circles labeled Ingenuity, Connection and Client."
+          },
+          {
+            "src": "/images/projects/ingenuity/primary-palette.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/primary-palette-480.webp 480w, /images/projects/ingenuity/primary-palette-900.webp 900w, /images/projects/ingenuity/primary-palette.webp 1920w",
+            "caption": "Primary color palette",
+            "alt": "Orange, black and white swatches with their HEX, RGB, HSB and CMYK values."
+          },
+          {
+            "src": "/images/projects/ingenuity/palette-usage.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/palette-usage-480.webp 480w, /images/projects/ingenuity/palette-usage-900.webp 900w, /images/projects/ingenuity/palette-usage.webp 1920w",
+            "caption": "Color palette usage",
+            "alt": "Pairs of Aa letters set in orange, black and white combinations."
+          },
+          {
+            "src": "/images/projects/ingenuity/typeface.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/typeface-480.webp 480w, /images/projects/ingenuity/typeface-900.webp 900w, /images/projects/ingenuity/typeface.webp 1920w",
+            "caption": "Display typeface, Satoshi",
+            "alt": "A large Satoshi Aa above a sample sentence, with spacing notes."
+          }
+        ]
+      },
+      {
+        "title": "Messaging",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/ingenuity/voice.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/voice-480.webp 480w, /images/projects/ingenuity/voice-900.webp 900w, /images/projects/ingenuity/voice.webp 1920w",
+            "caption": "Brand voice",
+            "alt": "A before and after list: functional, structured, efficient, dependable and technical become refined, timeless, premium, visionary and crafted."
+          },
+          {
+            "src": "/images/projects/ingenuity/tone.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/tone-480.webp 480w, /images/projects/ingenuity/tone-900.webp 900w, /images/projects/ingenuity/tone.webp 1920w",
+            "caption": "Brand tone",
+            "alt": "Six sliders that place the tone between pairs such as casual and formal, and friendly and professional."
+          }
+        ]
+      },
+      {
+        "title": "Dashboard and moodboard",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/ingenuity/dashboard.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/dashboard-480.webp 480w, /images/projects/ingenuity/dashboard-900.webp 900w, /images/projects/ingenuity/dashboard.webp 1920w",
+            "caption": "Brand dashboard",
+            "alt": "A bento grid of the palette, pattern, business cards, Satoshi, logo and a Built to last poster."
+          },
+          {
+            "src": "/images/projects/ingenuity/moodboard.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/moodboard-480.webp 480w, /images/projects/ingenuity/moodboard-900.webp 900w, /images/projects/ingenuity/moodboard.webp 1920w",
+            "caption": "Moodboard",
+            "alt": "A collage of orange, black and green brand references."
+          }
+        ]
+      },
+      {
+        "title": "Brand in action",
+        "layout": "pairs",
+        "items": [
+          {
+            "src": "/images/projects/ingenuity/outdoor-posters.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/outdoor-posters-480.webp 480w, /images/projects/ingenuity/outdoor-posters-900.webp 900w, /images/projects/ingenuity/outdoor-posters.webp 1920w",
+            "caption": "Outdoor posters",
+            "alt": "Three Built to last posters on stands against a hedge."
+          },
+          {
+            "src": "/images/projects/ingenuity/business-cards.webp",
+            "width": 1920,
+            "height": 1080,
+            "srcset": "/images/projects/ingenuity/business-cards-480.webp 480w, /images/projects/ingenuity/business-cards-900.webp 900w, /images/projects/ingenuity/business-cards.webp 1920w",
+            "caption": "Business cards",
+            "alt": "Orange and white Ingenuity business cards scattered at an angle."
           },
           {
             "src": "/images/projects/ingenuity/poster.webp",

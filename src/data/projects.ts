@@ -27,7 +27,7 @@ const notes: Record<keyof typeof artwork, ProjectNotes> = {
   },
   ingenuity: {
     role: 'Brand design assessment',
-    description: 'For a brand-design assessment, I developed a proposed identity refresh for Ingenuity Software. I tested the orange, black and white system on stationery, outdoor posters and digital layouts.',
+    description: 'For a brand-design assessment, I developed a proposed identity refresh for Ingenuity Software. I tested the orange, black and white system on stationery, outdoor posters and digital layouts, and set out the brand story, voice and tone.',
   },
   micah: {
     role: 'Visual identity and brand guidelines',
