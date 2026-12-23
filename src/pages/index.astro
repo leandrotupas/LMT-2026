@@ -15,7 +15,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="intro" aria-labelledby="intro-heading">
     <h1 id="intro-heading">{profile.name} <span class="quiet">is a {profile.role.replace('&', 'and').toLowerCase()} in {profile.location}.</span></h1>
     <p>
-      {profile.introduction} <strong>{profile.availability}</strong>{' '}
+      {profile.introduction.replace(/^[^.]+\.\s*/, '')} <strong>{profile.availability}</strong>{' '}
       <a href={profile.resume.href} type="application/pdf">Download résumé <span class="visually-hidden">(PDF, {profile.resume.pages} {profile.resume.pages === 1 ? 'page' : 'pages'})</span></a>
     </p>
   </section>

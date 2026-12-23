@@ -24,7 +24,7 @@ const rows = [flagships.slice(0, 2), flagships.slice(2, 4)].map((row) => ({
         const asset = `/images/flagships/${project.slug}`;
         return (
           <a class="piece" href={project.href} data-case-link data-share-cover={project.sharesCover || undefined}
-            style={{ '--r': String(project.width / project.height) }}>
+            style={{ '--r': String(project.width / project.height), '--brand': project.brand }}>
             <img src={`${asset}-${project.largestRendition}.webp`}
               srcset={`${asset}-240.webp 240w, ${asset}-480.webp 480w, ${asset}-${project.largestRendition}.webp ${project.largestRendition}w`}
               sizes="(max-width: 48em) calc(100vw - 2rem), 50vw" width={project.width} height={project.height}
@@ -32,7 +32,6 @@ const rows = [flagships.slice(0, 2), flagships.slice(2, 4)].map((row) => ({
             <span class="label">
               <span><span class="mark" aria-hidden="true"></span><span class="title" data-case-title><ProjectName title={project.title} /></span>, {project.year}<span class="visually-hidden">, case study</span></span>
               <span class="quiet">{roles[project.slug]}</span>
-              <span class="cta">View case study</span>
             </span>
           </a>
         );
@@ -77,8 +76,10 @@ const rows = [flagships.slice(0, 2), flagships.slice(2, 4)].map((row) => ({
     margin-inline-end: 0.45em;
     background: var(--color-ink);
   }
-  .cta { justify-self: start; margin-block-start: 0.25rem; color: var(--color-link); text-decoration: underline; text-underline-offset: 0.2em; }
-  .piece:hover .cta { text-decoration-thickness: 2px; }
+  .mark { transition: background-color 180ms ease-out, transform 180ms ease-out; }
+  .piece:hover .mark, .piece:focus-visible .mark { background: var(--brand); transform: scale(1.35); }
+  .piece:hover .title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  @media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
 
   @media (max-width: 48em) {
     .row { flex-direction: column; }

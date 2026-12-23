@@ -8,6 +8,8 @@ export interface CaseArtwork {
 export const flagships = [
   {
     slug: 'advenient',
+    /** The brand's own colour: the case marker fills with it on hover. */
+    brand: '#08b3b3',
     sharesCover: false,
     href: '/work/advenient/',
     format: 'case',
@@ -25,6 +27,8 @@ export const flagships = [
   },
   {
     slug: 'kota-center-davao',
+    /** The brand's own colour: the case marker fills with it on hover. */
+    brand: '#cc0000',
     sharesCover: false,
     href: '/work/kota-center-davao/',
     format: 'case',
@@ -41,6 +45,8 @@ export const flagships = [
   },
   {
     slug: 'wunderbar',
+    /** The brand's own colour: the case marker fills with it on hover. */
+    brand: '#03256c',
     sharesCover: false,
     href: '/work/wunderbar/',
     format: 'case',
@@ -58,6 +64,8 @@ export const flagships = [
   {
     // Promoted from Freelance Work to the fourth flagship on 26 November 2026.
     slug: 'yanceyancerevolution',
+    /** The brand's own colour: the case marker fills with it on hover. */
+    brand: '#670ca8',
     sharesCover: true,
     href: '/work/yanceyancerevolution/',
     format: 'case',

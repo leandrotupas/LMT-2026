@@ -109,7 +109,7 @@ const currentWork = pathname === '/work/' ? 'page' : pathname.startsWith('/work/
   @media (max-width: 40em) {
     .site-header { gap: 0 1rem; }
     .primary-nav { gap: 0 1.25rem; }
-    .full { display: none; }
+    .full, .primary-nav .quiet { display: none; }
     .short { display: inline; }
   }
 </style>

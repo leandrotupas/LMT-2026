@@ -1,5 +1,6 @@
 ---
 import { advenient } from '../data/advenient';
+import { flagships } from '../data/flagships';
 import { kota } from '../data/kota';
 import artwork from '../data/project-artwork.json';
 import { projects } from '../data/projects';
@@ -28,6 +29,7 @@ const sourceSet = (project: { slug: string; thumbnail: string; preview: string; 
   const base = project.thumbnail.replace(/-240\.webp$/, '');
   return `${base}-240.webp 240w, ${base}-480.webp 480w, ${project.preview} ${project.preview.match(/-(\d+)\.webp$/)?.[1] ?? project.width}w`;
 };
+const brands: Record<string, string> = Object.fromEntries(flagships.map(({ slug, brand }) => [slug, brand]));
 const sections = workSections.filter(({ id }) => all || id !== 'case-studies');
 const items = sections.flatMap((section) => section.projects.map((project) => ({ ...project, section: section.id })));
 ---
@@ -44,7 +46,7 @@ const items = sections.flatMap((section) => section.projects.map((project) => ({
   </div>
   <ul class="sheet" role="list" data-sheet>
     {items.map((project, index) => (
-      <li class="shot" data-section={project.section} style={{ '--r': String(project.width / project.height) }}
+      <li class="shot" data-section={project.section} style={{ '--r': String(project.width / project.height), '--brand': brands[project.slug] }}
         id={all && items.findIndex(({ section }) => section === project.section) === index ? project.section : undefined}>
         <a href={project.href} data-case-link data-share-cover={project.sharesCover || undefined}>
           <img src={project.preview} srcset={sourceSet(project)}
@@ -110,6 +112,9 @@ const items = sections.flatMap((section) => section.projects.map((project) => ({
   .title { font-size: 0.9375rem; font-weight: 700; }
   .quiet { color: var(--color-secondary); }
   .mark { display: inline-block; inline-size: 0.6em; block-size: 0.6em; margin-inline-end: 0.4em; background: var(--color-ink); }
+  .mark { transition: background-color 180ms ease-out, transform 180ms ease-out; }
+  .shot a:hover .mark, .shot a:focus-visible .mark { background: var(--brand, var(--color-ink)); transform: scale(1.35); }
+  @media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
   .shot a:hover .title { text-decoration: underline; text-underline-offset: 0.2em; }
 
   @media (max-width: 48em) {
